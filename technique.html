@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Cabinet 3D, choix technique</title><style>
+:root{--t:#0b6b63;--deep:#0c4a44;--ink:#17211f;--soft:#56635f;--line:#cfd9d6;--fill:#eef4f3;--titre:Bahnschrift,"DIN Alternate","Segoe UI Variable Display","Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;font:16.5px/1.55 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;color:var(--ink);background:#fff}
+h1,h2,h3,p,ul,ol{margin:0}h1,h2,h3{font-family:var(--titre);font-weight:600;line-height:1.15;text-wrap:balance}h2{font-size:28px;margin:54px 0 10px}h3{font-size:20px;margin:26px 0 6px}a{color:var(--t)}:focus-visible{outline:3px solid var(--t);outline-offset:2px}
+header{background:var(--deep);color:#fff}header>div,main{max-width:1060px;margin:auto;padding:40px 32px}main{padding-top:0;padding-bottom:70px}h1{font-size:clamp(31px,4.4vw,48px);max-width:18ch}header p{margin-top:14px;max-width:62ch;color:#e3eeeb;font-size:18.5px}header a{color:#fff}header .m{font-size:15px}
+main p,main ul,main ol{max-width:74ch;margin-top:10px}ul,ol{padding-left:22px}li{margin:6px 0}.s{color:var(--soft)}
+table{width:100%;border-collapse:collapse;margin-top:16px}th,td{text-align:left;vertical-align:top;padding:12px 18px 12px 0;border-bottom:1px solid var(--line)}thead th{color:var(--soft);font-size:15px;font-weight:600;border-bottom:2px solid var(--ink);padding-bottom:7px}tbody th{width:25%}tr.k>*{background:var(--fill)}tr.k>:first-child{padding-left:12px}
+.regle{margin-top:22px;padding:20px 24px;background:var(--fill);border-radius:8px}.regle p{margin:0}
+figure{margin:22px 0 0}figure svg{display:block;width:100%;height:auto}.src{font-size:14.5px;color:var(--soft)}
+@media screen and (max-width:680px){header>div,main{padding-left:20px;padding-right:20px}figure{overflow-x:auto}figure svg{width:820px}thead{display:none}tr{display:block;padding:13px 0;border-bottom:1px solid var(--line)}tr.k{padding:13px 12px}th,td,tbody th{display:block;width:auto;border:0;padding:2px 0!important}td::before{content:attr(data-l) " : ";color:var(--soft)}td:not([data-l])::before{content:none}}
+@page{size:A4;margin:13mm}@media print{*{print-color-adjust:exact;-webkit-print-color-adjust:exact}body{font-size:10.3pt}header>div{padding:18px 22px}h1{font-size:23pt}header p{font-size:11pt}main{padding:0}h2{font-size:15.5pt;margin-top:24px;break-after:avoid}h3{font-size:12pt;margin-top:14px;break-after:avoid}th,td{padding:6px 12px 6px 0}tr,figure,.regle{break-inside:avoid}.regle{padding:12px 16px}}
+</style></head><body>
+<header><div><h1>Avec quelles technologies construire Cabinet 3D</h1><p>Le choix proposé : TypeScript partout, un site public en ligne pour créer le système, et une application Windows dans chaque cabinet pour les patients.</p><p class="m">Proposition du 28 décembre 2026, à valider. Voir aussi le <a href="generateur.html">générateur</a>, le <a href="cahier-des-charges.html">cahier des charges</a> et le <a href="suivi.html">suivi</a>.</p></div></header>
+<main>
+<h2>1. Deux produits à séparer</h2>
+<p>La démo réunit tout dans un seul fichier. Pour la mise en marche, il faut deux parties, car elles n'ont pas le même risque.</p>
+<table><thead><tr><th></th><th>Site générateur</th><th>Système du cabinet</th></tr></thead><tbody>
+<tr><th>Pour qui</th><td data-l="Site">Tout médecin qui veut essayer</td><td data-l="Système">Le médecin et la secrétaire, chaque jour</td></tr>
+<tr><th>Données</th><td data-l="Site">Aucun patient réel</td><td data-l="Système">Vrais dossiers de patients</td></tr>
+<tr><th>Où il tourne</th><td data-l="Site">Sur internet</td><td data-l="Système">Sur le PC du cabinet, même sans internet</td></tr>
+<tr><th>Mise en marche</th><td data-l="Site">Une seule fois, pour tout le monde</td><td data-l="Système">Une installation par cabinet</td></tr></tbody></table>
+<figure><svg viewBox="0 0 1000 330" role="img" aria-label="Le site en ligne produit un fichier de réglages. L'application du cabinet le lit sur le PC principal, relié au poste de la secrétaire, à deux disques de sauvegarde et plus tard au téléphone du médecin." font-family="Segoe UI,sans-serif" font-size="16" fill="#17211f">
+<defs><marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#0b6b63"/></marker></defs>
+<text x="10" y="24" fill="#56635f">Internet, sans patients</text><rect x="10" y="38" width="220" height="110" rx="8" fill="#eef4f3" stroke="#0b6b63" stroke-width="1.5"/><text x="28" y="72" font-weight="700" font-size="18">Site générateur</text><text x="28" y="99">Métier, nom, style,</text><text x="28" y="121">actes et prix</text>
+<rect x="340" y="1" width="650" height="318" rx="12" fill="none" stroke="#9fb0ab" stroke-width="1.5" stroke-dasharray="6 6"/><text x="360" y="28" fill="#56635f">Dans le cabinet, réseau local</text>
+<rect x="360" y="44" width="260" height="256" rx="8" fill="#0c4a44"/><g fill="#fff"><text x="380" y="78" font-weight="700" font-size="18">PC principal</text><text x="380" y="112">Écran du médecin et 3D</text><text x="380" y="142">Petit serveur</text><text x="380" y="172">Base de données chiffrée</text><text x="380" y="202">Images et radios chiffrées</text></g>
+<rect x="730" y="44" width="240" height="68" rx="8" fill="#eef4f3" stroke="#0b6b63" stroke-width="1.5"/><text x="748" y="73" font-weight="700">Poste de la secrétaire</text><text x="748" y="96">Agenda et paiements</text>
+<rect x="730" y="138" width="240" height="68" rx="8" fill="#eef4f3" stroke="#0b6b63" stroke-width="1.5"/><text x="748" y="167" font-weight="700">Deux disques</text><text x="748" y="190">Sauvegarde chaque jour</text>
+<rect x="730" y="232" width="240" height="68" rx="8" fill="#fff" stroke="#56635f" stroke-width="1.5" stroke-dasharray="5 4"/><text x="748" y="261" font-weight="700">Téléphone, plus tard</text><text x="748" y="284">Copie chiffrée par Wi-Fi</text>
+<g stroke="#0b6b63" stroke-width="2" fill="none"><path d="M230 93H352" marker-end="url(#f)"/><path d="M628 78H722" marker-start="url(#f)" marker-end="url(#f)"/><path d="M628 172H722" marker-end="url(#f)"/><path d="M628 266H722" marker-end="url(#f)" stroke-dasharray="5 4"/></g><text x="120" y="182" text-anchor="middle" fill="#0b6b63" font-weight="600">Il produit un petit fichier</text><text x="120" y="204" text-anchor="middle" fill="#0b6b63" font-weight="600">de réglages, lu à l'installation</text></svg></figure>
+
+<h2>2. Comment le système est « généré »</h2>
+<p>On ne crée pas un nouveau code pour chaque médecin. Tous les cabinets reçoivent <b>la même application</b>, avec un petit fichier de réglages différent.</p>
+<ol><li>Le médecin remplit le formulaire et essaie son système.</li><li>Il clique sur « Réserver ». Le site prépare un message avec ses choix, qu'il vous envoie.</li><li>Vous installez l'application et chargez son fichier : métier, nom, couleur, actes et prix.</li><li>Le système démarre avec son nom et une base vide.</li></ol>
+<div class="regle"><p><b>Pourquoi c'est important :</b> avec 50 cabinets, une erreur se corrige une seule fois. Avec 50 codes différents, il faudrait la corriger 50 fois.</p></div>
+
+<h2>3. Les technologies et pourquoi</h2>
+<table><thead><tr><th>Partie</th><th>Technologie</th><th>Pourquoi</th></tr></thead><tbody>
+<tr><th>Langage</th><td data-l="Choix"><b>TypeScript</b></td><td data-l="Pourquoi">Un seul langage pour le site, l'application et le téléphone. C'est du JavaScript qui signale beaucoup d'erreurs avant l'exécution. Le code de la démo se reprend progressivement.</td></tr>
+<tr><th>Écrans</th><td data-l="Choix"><b>React et Vite</b></td><td data-l="Pourquoi">React découpe l'écran en blocs réutilisables : agenda, dossier, paiement. Vite prépare les fichiers à livrer.</td></tr>
+<tr><th>3D</th><td data-l="Choix"><b>Three.js</b></td><td data-l="Pourquoi">Déjà utilisé pour les dents, l'œil, le corps et le cœur. Rien à refaire.</td></tr>
+<tr><th>Application Windows</th><td data-l="Choix"><b>Electron</b></td><td data-l="Pourquoi">Transforme ces écrans en vrai logiciel installé, avec le même moteur d'affichage sur tous les PC. En échange, il prend plus de place et de mémoire.</td></tr>
+<tr><th>Serveur du cabinet</th><td data-l="Choix"><b>Node.js et Fastify</b></td><td data-l="Pourquoi">Relie les deux PC et vérifie les droits : la secrétaire ne reçoit jamais le dossier médical. Il est inclus dans l'application.</td></tr>
+<tr><th>Base de données</th><td data-l="Choix"><b>SQLite chiffrée</b></td><td data-l="Pourquoi">Un seul fichier, sans serveur de base à administrer. Suffisant pour quelques postes. Le module prévu gère le chiffrement et les versions récentes d'Electron.</td></tr>
+<tr><th>Téléphone, plus tard</th><td data-l="Choix"><b>Capacitor</b></td><td data-l="Pourquoi">Réutilise nos écrans dans une application Android.</td></tr>
+<tr><th>Tests</th><td data-l="Choix"><b>Vitest et Playwright</b></td><td data-l="Pourquoi">Le premier vérifie les calculs, le second clique dans l'application comme un utilisateur.</td></tr></tbody></table>
+
+<h3>Est-ce un choix d'avenir ?</h3>
+<p>Oui, pour trois raisons. Ces outils sont ouverts et très utilisés, donc on trouve facilement de l'aide. Les écrans et le serveur pourront passer sur un hébergement en ligne sans tout réécrire. Et les données sont dans un format courant, que l'on peut exporter.</p>
+<p>La contrainte : l'équipe d'Electron ne maintient que ses trois dernières versions principales. Il faut donc prévoir une mise à jour régulière, plusieurs fois par an.</p>
+
+<h3>Pourquoi pas une autre solution</h3>
+<table><thead><tr><th>Solution</th><th>Point fort</th><th>Pourquoi pas en premier</th></tr></thead><tbody>
+<tr><th>Spring Boot et Angular</th><td data-l="Point fort">Solide, et vous l'étudiez déjà</td><td data-l="Limite">Deux langages, et Java à livrer sur chaque PC. Très bon choix si on part un jour sur un grand service en ligne.</td></tr>
+<tr><th>Tout en ligne</th><td data-l="Point fort">Aucune installation, mises à jour faciles</td><td data-l="Limite">Dépend d'internet, et les dossiers de santé quittent le cabinet. Voir la partie 5.</td></tr>
+<tr><th>Tauri</th><td data-l="Point fort">Plus léger qu'Electron</td><td data-l="Limite">Demande aussi le langage Rust, et l'affichage dépend du composant web installé sur le PC.</td></tr>
+<tr><th>WordPress ou sans code</th><td data-l="Point fort">Rapide pour une page de vente</td><td data-l="Limite">Pas adapté aux dossiers médicaux, à la 3D ni au travail sans internet.</td></tr></tbody></table>
+
+<h2>4. Développer, livrer, mettre en marche</h2>
+<p>Le code est gardé dans un dépôt <b>GitHub privé</b>. À chaque changement, <b>GitHub Actions</b> lance les tests et prépare la livraison. C'est ce qu'on appelle le CI/CD.</p>
+<table><thead><tr><th></th><th>Site générateur</th><th>Application du cabinet</th></tr></thead><tbody>
+<tr><th>Livraison</th><td data-l="Site">Mise en ligne automatique sur Cloudflare Pages</td><td data-l="Application">Création d'un fichier d'installation Windows</td></tr>
+<tr><th>Mise en marche</th><td data-l="Site">Nom de domaine, puis connexion sécurisée HTTPS</td><td data-l="Application">Installation, réglages, comptes, clé de secours imprimée, essai de sauvegarde</td></tr>
+<tr><th>Mise à jour</th><td data-l="Site">Quelques minutes, pour tous</td><td data-l="Application">Un cabinet test d'abord, puis les autres, avec sauvegarde avant</td></tr>
+<tr><th>En cas d'erreur</th><td data-l="Site">Retour à la version précédente</td><td data-l="Application">Version précédente et restauration de la sauvegarde</td></tr></tbody></table>
+<p>Le générateur actuel pèse 4,2 Mo. La limite gratuite de Cloudflare Pages est de 25 Mo par fichier et 500 livraisons par mois : le site passe. Vercel est écarté, car son offre gratuite est réservée à un usage non commercial.</p>
+
+<h3>Sécurité obligatoire avant un vrai patient</h3>
+<ul><li>un compte et un mot de passe par personne, avec verrouillage de l'écran ;</li><li>droits contrôlés par le serveur, pas seulement cachés à l'écran ;</li><li>base, images et sauvegardes chiffrées ;</li><li>journal qui note qui a ouvert ou modifié un dossier ;</li><li>sauvegarde chaque jour, et restauration réellement essayée sur un autre PC.</li></ul>
+
+<h2>5. Et le cloud ?</h2>
+<p><b>Pas au début.</b> La loi 2004-63 demande une autorisation pour envoyer des données personnelles à l'étranger (article 52). D'après la presse, un nouveau projet de loi pourrait limiter l'hébergement des données de santé hors de Tunisie. Je n'ai pas pu lire l'article ni confirmer où en est le texte : il faut demander à l'INPDP.</p>
+<p>Si plusieurs médecins le demandent, le même serveur pourra être installé chez un hébergeur situé en Tunisie, avec une base séparée par cabinet. Ce sera un projet à part, avec surveillance et sauvegardes.</p>
+
+<h2>6. Ce que cela coûte</h2>
+<table><thead><tr><th>Élément</th><th>Prix trouvé</th><th>Remarque</th></tr></thead><tbody>
+<tr><th>React, Electron, SQLite et le reste</th><td data-l="Prix">0 DT</td><td data-l="Remarque">Logiciels libres</td></tr>
+<tr><th>Site sur Cloudflare Pages</th><td data-l="Prix">0 DT</td><td data-l="Remarque">Dans les limites de l'offre gratuite</td></tr>
+<tr><th>Nom de domaine .tn</th><td data-l="Prix">environ 12 DT HT par an</td><td data-l="Remarque">Vu chez OVHcloud dans un résultat de recherche, prix et conditions à confirmer</td></tr>
+<tr><th>GitHub privé</th><td data-l="Prix">0 DT pour commencer</td><td data-l="Remarque">Nombre de minutes gratuites à vérifier</td></tr>
+<tr><th>Signature Windows</th><td data-l="Prix">Devis à demander</td><td data-l="Remarque">Sans elle, Windows affiche une alerte. Le service public de Microsoft n'accepte pas la Tunisie. Il faut un certificat d'un autre fournisseur.</td></tr>
+<tr><th>Deux disques de sauvegarde</th><td data-l="Prix">Selon le magasin</td><td data-l="Remarque">Par cabinet, à inclure dans l'installation</td></tr>
+<tr><th>Serveur en Tunisie, si cloud</th><td data-l="Prix">environ 80 DT par mois</td><td data-l="Remarque">Une offre ATI vue dans un résultat de recherche, à confirmer</td></tr></tbody></table>
+
+<h2>7. L'ordre de travail</h2>
+<table><thead><tr><th>Étape</th><th>Résultat</th><th>On continue si</th></tr></thead><tbody>
+<tr class="k"><th>1. Mettre le site en ligne</th><td data-l="Résultat">Le générateur sur une adresse, avec « Réserver »</td><td data-l="On continue si">Il marche sur PC et téléphone</td></tr>
+<tr><th>2. Montrer à 5 médecins</th><td data-l="Résultat">Avis sur l'usage et le prix</td><td data-l="On continue si">Au moins 2 veulent réserver</td></tr>
+<tr><th>3. Application sur un PC</th><td data-l="Résultat">Comptes, base chiffrée, sauvegarde</td><td data-l="On continue si">Tout revient sur un autre PC</td></tr>
+<tr><th>4. Deux PC</th><td data-l="Résultat">Secrétaire et médecin en direct</td><td data-l="On continue si">Une coupure du réseau ne perd rien</td></tr>
+<tr><th>5. Cabinet pilote</th><td data-l="Résultat">Premier usage réel, accompagné</td><td data-l="On continue si">INPDP et contenu médical validés avant</td></tr>
+<tr><th>6. Téléphone, puis cloud</th><td data-l="Résultat">Seulement si on vous le demande</td><td data-l="On continue si">Des médecins sont prêts à payer</td></tr></tbody></table>
+<div class="regle"><p><b>Le bon ordre :</b> le site ne contient aucun patient, il peut donc sortir en premier. L'application demande plus de travail : on la construit quand des médecins ont dit oui.</p></div>
+
+<h2>8. À valider par vous</h2>
+<ul><li>TypeScript, React et Electron comme base du projet.</li><li>Le site en ligne d'abord, l'application ensuite.</li><li>Le nom du produit et l'adresse du site.</li><li>Comment vous recevez les réservations : WhatsApp ou e-mail.</li></ul>
+<h2>Sources</h2>
+<p class="src">Pages lues : <a href="https://developers.cloudflare.com/pages/platform/limits/">limites de Cloudflare Pages</a>, <a href="https://learn.microsoft.com/en-us/azure/artifact-signing/quickstart">pays acceptés par la signature Microsoft</a>, <a href="https://github.com/m4heshd/better-sqlite3-multiple-ciphers/releases">module SQLite chiffré</a>, <a href="https://www.electronjs.org/docs/latest/tutorial/electron-timelines">versions d'Electron</a>, <a href="https://www.ins.tn/sites/default/files/2020-04/Loi%2063-2004%20Fr.pdf">loi 2004-63</a>.</p>
+<p class="src">Vues seulement dans les résultats de recherche : <a href="https://vercel.com/docs/accounts/plans/hobby">offre gratuite de Vercel</a>, <a href="https://www.ovhcloud.com/fr-tn/domains/tld/tn/">domaine .tn</a>, <a href="https://www.whtop.com/plans/ati.tn/157848">serveur ATI</a>, <a href="https://www.tunisienumerique.com/donnees-de-sante-encadrement-renforce-et-telemedecine-discutes-au-parlement/">projet de loi sur les données de santé</a>.</p>
+</main></body></html>

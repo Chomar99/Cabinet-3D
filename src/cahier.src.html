@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Cabinet 3D, cahier des charges</title>
+<style>
+:root{--t:#0b6b63;--ink:#17211f;--soft:#56635f;--line:#d6dedb;--bg:#fff;--fill:color-mix(in srgb,var(--t) 7%,#fff);--deep:color-mix(in srgb,var(--t) 62%,#0a1414);--ok:#1d6b42;--warn:#8a5200;--titre:Bahnschrift,"DIN Alternate","Segoe UI Variable Display","Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;font:16.5px/1.6 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+h1,h2,h3,p,ul,ol,figure{margin:0}
+h1,h2,h3{font-family:var(--titre);font-weight:600;line-height:1.15;text-wrap:balance}
+a{color:var(--t)}
+:focus-visible{outline:3px solid var(--t);outline-offset:3px}
+.tete{background:var(--deep);color:#fff;transition:background-color .4s}
+.tete>div{max-width:1240px;margin:auto;padding:48px 32px 40px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:40px;align-items:center}
+h1{font-size:clamp(34px,4.6vw,58px);letter-spacing:-.02em}
+.tete p{margin-top:18px;font-size:18px;max-width:34em;color:#e9f1ef}
+.tete .meta{font-size:15px;color:#cfdcd9}
+.essai{display:grid;gap:12px;margin-top:26px;max-width:430px}
+.essai label,.essai fieldset{display:grid;gap:5px;border:0;padding:0;margin:0;font-size:14.5px;min-width:0}
+.essai legend{padding:0;margin-bottom:5px}
+.essai input,.essai select{font:inherit;font-size:16px;padding:10px 12px;border-radius:7px;border:1px solid #fff6;background:#fff;color:var(--ink);width:100%}
+.choix{display:flex;gap:8px;flex-wrap:wrap}
+.choix button{font:inherit;font-size:15px;min-height:42px;padding:7px 15px;border:1px solid #ffffff80;background:none;color:#fff;border-radius:7px;cursor:pointer}
+.choix button:hover{background:#ffffff1f}
+.choix button[aria-pressed=true]{background:#fff;color:var(--ink);border-color:#fff}
+.choix .c{width:42px;padding:0;background:var(--c);border:2px solid #ffffff70}
+.choix .c:hover{background:var(--c)}
+.choix .c[aria-pressed=true]{background:var(--c);border-color:#fff;box-shadow:0 0 0 2px var(--deep),0 0 0 5px #fff}
+.tete :focus-visible{outline-color:#fff}
+.scene svg{width:100%;height:auto;display:block}
+.scene figcaption{font-size:14px;color:#cfdcd9;text-align:center}
+.page{max-width:1240px;margin:auto;padding:0 32px 80px;display:grid;grid-template-columns:215px minmax(0,1fr);gap:56px}
+.som{position:sticky;top:0;align-self:start;padding-top:52px;font-size:15px;max-height:100vh;overflow:auto}
+.som a{display:block;padding:6px 0;color:var(--soft);text-decoration:none}
+.som a:hover{color:var(--t);text-decoration:underline}
+main{min-width:0}
+section{padding-top:56px}
+h2{font-size:31px;letter-spacing:-.01em;margin-bottom:18px}
+h3{font-size:20px;margin:30px 0 10px}
+p,li{max-width:70ch}
+p{margin-top:10px}
+ul,ol{padding-left:22px;margin-top:10px}
+li{margin:5px 0}
+.bilan{background:var(--fill);padding:24px 28px;border-radius:8px}
+.bilan h3{margin-top:0}
+.tab{overflow-x:auto;margin-top:16px}
+table{border-collapse:collapse;width:100%;font-size:15.5px;line-height:1.45}
+th,td{text-align:left;vertical-align:top;padding:10px 14px 10px 0;border-bottom:1px solid var(--line)}
+thead th{font-weight:600;color:var(--soft);font-size:14.5px;border-bottom:2px solid var(--ink)}
+tbody th{font-weight:600}
+tr.pris>*{background:var(--fill)}
+tr.pris>:first-child{padding-left:12px}
+.e{white-space:nowrap;font-weight:600;font-size:14.5px}
+.oui{color:var(--ok)}.att{color:var(--warn)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px}
+.duo>div h3{margin-top:0}
+.vues{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:22px}
+.vues img{width:100%;aspect-ratio:1.12;object-fit:cover;border-radius:8px;display:block}
+figcaption{font-size:14.5px;color:var(--soft);margin-top:8px;line-height:1.45}
+.lg{display:block;font-weight:400;font-size:14.5px;color:var(--soft)}.lg[lang=ar]{text-align:left}
+.spe th{min-width:170px}
+.fil{list-style:none;padding:0;margin-top:20px;border-left:3px solid var(--t)}
+.fil li{padding:2px 0 16px 20px;margin:0;display:grid;grid-template-columns:118px minmax(0,1fr)}
+.fil li:last-child{padding-bottom:0}
+.fil b{font-family:var(--titre)}
+.schema{margin-top:22px;display:grid;gap:14px;grid-template-columns:1fr 1.35fr 1fr;align-items:stretch}
+.b{border:1.5px solid var(--line);border-radius:8px;padding:14px 16px;font-size:15px;line-height:1.45}
+.b strong{display:block;font-family:var(--titre);font-size:17px;margin-bottom:3px}
+.b.k{background:var(--deep);color:#fff;border-color:var(--deep)}
+.b span{display:block;color:var(--soft);font-size:14.5px;margin-top:6px}
+.b.k span{color:#dce8e5}
+.lien{grid-column:1/-1;color:var(--soft);font-size:14.5px;margin:0;max-width:none}
+.schema .large{grid-column:1/-1}
+pre{background:var(--fill);border-radius:8px;padding:16px 18px;font:14px/1.55 Consolas,ui-monospace,monospace;overflow-x:auto;margin:16px 0 0}
+.q{background:var(--deep);color:#fff;padding:28px 32px;border-radius:8px;margin-top:28px}
+.q p{font:600 24px/1.3 var(--titre);margin:0;max-width:30em}
+.src{font-size:14.5px;color:var(--soft)}
+@media screen and (max-width:900px){
+ .tete>div{grid-template-columns:1fr;padding:34px 20px 28px;gap:22px}
+ .page{grid-template-columns:minmax(0,1fr);gap:0;padding:0 20px 60px}
+ .som{position:static;padding-top:28px;max-height:none;display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+ .som a{padding:8px 0}
+ .duo,.schema{grid-template-columns:1fr}
+ h2{font-size:27px}
+ section{padding-top:46px}
+}
+@media screen and (max-width:620px){
+ .fil li{grid-template-columns:1fr!important}
+ .vues{grid-template-columns:1fr}
+ .bilan{padding:20px}
+ table.pile thead{display:none}
+ table.pile tr{display:block;padding:12px 0;border-bottom:1px solid var(--line)}
+ table.pile tr.pris{padding:12px}
+ table.pile th,table.pile td{display:block;border:0;padding:2px 0!important}
+ table.pile td[data-l]::before{content:attr(data-l) " : ";color:var(--soft)}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@page{size:A4;margin:14mm 14mm 16mm}
+@media print{
+ *{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ body{font-size:10.5pt;line-height:1.45}
+ .som,.essai,.scene figcaption{display:none}
+ .tete{border-radius:8px}
+ .tete>div{padding:24px;gap:20px;grid-template-columns:1fr 1.1fr}
+ .tete p{font-size:11.5pt}.tete .meta{font-size:10pt}
+ h1{font-size:30pt}h2{font-size:18pt;margin-bottom:10px}h3{font-size:12.5pt;margin-top:18px}
+ .page{display:block;padding:0}
+ section{padding-top:22px}
+ h2,h3{break-after:avoid}
+ tr,figure,.b,.bilan,.q,.fil li,pre,.schema{break-inside:avoid}
+ thead{display:table-header-group}
+ table,.b,figcaption,.src{font-size:9.5pt}
+ .b span,.e,thead th{font-size:9pt}
+ th,td{padding:6px 10px 6px 0}
+ p,li{max-width:none;orphans:3;widows:3}
+ .tab{overflow:visible}
+ .vues img{aspect-ratio:1.22}
+ a{color:inherit}
+ .q p{font-size:15pt}
+}
+</style>
+</head>
+<body>
+<header class="tete"><div>
+ <div>
+  <h1>Le cabinet que le médecin construit lui-même</h1>
+  <p>Un logiciel qui réunit les informations des patients entre la secrétaire et le médecin. Il est vendu par un site où le médecin le compose et le voit avant de payer.</p>
+  <p class="meta">Cahier des charges, version 4 du 27 décembre 2026. À valider avant tout développement.</p>
+  <div class="essai">
+   <label>Nom du cabinet<input id="nom" maxlength="22" value="Cabinet Dr Exemple" autocomplete="off"></label>
+   <fieldset><legend>Spécialité</legend><select id="spe" aria-label="Spécialité"><option value="dent">Dentiste</option><option value="oeil">Ophtalmologue</option><option value="derm">Dermatologue</option><option value="cardio">Cardiologue</option><option value="gyn">Gynécologue</option><option value="ped">Pédiatre</option><option value="orl">ORL</option><option value="uro">Urologue</option><option value="ortho">Orthopédiste</option><option value="gen">Médecin généraliste</option></select></fieldset>
+   <fieldset><legend>Couleur</legend><div class="choix" id="coul"><button class="c" style="--c:#0b6b63" data-v="#0b6b63" aria-label="Vert canard" aria-pressed="true"></button><button class="c" style="--c:#2d4a9c" data-v="#2d4a9c" aria-label="Bleu" aria-pressed="false"></button><button class="c" style="--c:#8a3550" data-v="#8a3550" aria-label="Bordeaux" aria-pressed="false"></button><button class="c" style="--c:#47632b" data-v="#47632b" aria-label="Olive" aria-pressed="false"></button></div></fieldset>
+   <fieldset><legend>Installation</legend><div class="choix" id="ins"><button data-v="desktop" aria-pressed="true">Desktop</button><button data-v="cloud" aria-pressed="false">Cloud</button></div></fieldset>
+  </div>
+ </div>
+ <figure class="scene"><svg id="iso" viewBox="-262 -190 580 515" role="img" aria-label="Dessin d'un cabinet médical qui change avec les choix"></svg><figcaption>Croquis de l'idée, pas le configurateur final. Changez les choix : le cabinet et cette page suivent.</figcaption></figure>
+</div></header>
+
+<div class="page">
+<nav class="som" aria-label="Sommaire">
+<a href="#resume">En bref</a><a href="#besoin">1. Besoin</a><a href="#droits">2. Rôles et droits</a><a href="#dossier">3. Dossier patient</a><a href="#appel">4. L'appel du soir</a><a href="#trois-d">5. La 3D</a><a href="#specialites">Les 10 spécialités</a><a href="#config">6. Configurateur</a><a href="#archi">7. Architecture</a><a href="#mvp">8. MVP</a><a href="#risques">9. Risques</a><a href="#valider">Décisions</a>
+</nav>
+<main>
+
+<section id="resume"><div class="bilan">
+<h2>En bref</h2>
+<ul>
+<li><b>Le produit.</b> Un seul logiciel, avec une fiche de configuration par cabinet et un module par spécialité. L'objectif du MVP est de 10 spécialités.</li>
+<li><b>La différence visée.</b> La spécialité, le dossier ouvert depuis la 3D et l'aperçu avant achat, dans un même produit.</li>
+<li><b>La recommandation technique.</b> Desktop d'abord. Les données restent au cabinet, avec une copie chiffrée sur le téléphone du médecin.</li>
+<li><b>Le MVP.</b> Un <a href="generateur.html">site générateur</a> avec 5 modèles : dentiste, ophtalmologue, dermatologue, cardiologue et généraliste. Les 5 autres métiers viennent après l'avis des premiers médecins.</li>
+</ul>
+</div></section>
+
+<section id="besoin"><h2>1. Besoin et utilisateurs</h2>
+<p>Dans beaucoup de cabinets, l'information est dispersée : fiche papier, carnet de rendez-vous, radios sur un autre poste, mémoire du médecin. Le logiciel met tout dans un seul dossier, partagé en direct entre deux personnes.</p>
+<div class="duo">
+<div class="b"><strong>La secrétaire</strong>Elle accueille, crée la fiche, fixe les rendez-vous, range les documents reçus et encaisse.<span>Elle veut aller vite et ne rien oublier.</span></div>
+<div class="b"><strong>Le médecin</strong>Il consulte le dossier, note la visite, prescrit, montre le problème en 3D et suit son activité.<span>Il veut retrouver un patient tout de suite, même hors du cabinet.</span></div>
+</div>
+<p><b>Le patient n'a ni compte ni accès.</b> Il voit seulement ce que le médecin lui montre à l'écran ou lui remet imprimé.</p>
+</section>
+
+<section id="droits"><h2>2. Rôles et droits</h2>
+<p>Chaque personne a son propre mot de passe. Les droits ci-dessous sont les réglages de départ proposés.</p>
+<div class="tab"><table class="pile"><thead><tr><th>Information</th><th>Secrétaire</th><th>Médecin</th></tr></thead><tbody>
+<tr><th>Identité, téléphone, rendez-vous</th><td data-l="Secrétaire">Lit et modifie</td><td data-l="Médecin">Lit et modifie</td></tr>
+<tr><th>Allergies et antécédents</th><td data-l="Secrétaire">Lit et saisit ce que dit le patient</td><td data-l="Médecin">Lit, modifie et confirme</td></tr>
+<tr><th>Notes de visite et maladies</th><td data-l="Secrétaire">Pas d'accès</td><td data-l="Médecin">Lit et modifie</td></tr>
+<tr><th>Radios, scanners, documents</th><td data-l="Secrétaire">Ajoute et range, sans interpréter</td><td data-l="Médecin">Lit, commente, lie à une dent ou un œil</td></tr>
+<tr><th>Ordonnances</th><td data-l="Secrétaire">Réimprime une ordonnance validée</td><td data-l="Médecin">Rédige et valide</td></tr>
+<tr><th>Devis et soins faits</th><td data-l="Secrétaire">Lit et imprime</td><td data-l="Médecin">Crée et modifie</td></tr>
+<tr><th>Paiements du patient</th><td data-l="Secrétaire">Encaisse et voit le reste à payer</td><td data-l="Médecin">Voit tout</td></tr>
+<tr class="pris"><th>Recette du cabinet</th><td data-l="Secrétaire">Voit la caisse du jour seulement</td><td data-l="Médecin">Voit jours, mois et statistiques</td></tr>
+<tr><th>Comptes, tarifs, sauvegardes, export</th><td data-l="Secrétaire">Pas d'accès</td><td data-l="Médecin">Gère</td></tr>
+</tbody></table></div>
+<ul>
+<li>Le médecin peut ouvrir ou fermer un droit à la secrétaire, par exemple la caisse du jour.</li>
+<li>Rien n'est effacé en silence : une correction garde la date, l'auteur et l'ancienne valeur.</li>
+<li>Le vendeur du logiciel n'a aucun accès aux dossiers. Le support se fait avec des données fictives, ou devant le médecin et avec son accord.</li>
+</ul></section>
+
+<section id="dossier"><h2>3. Contenu du dossier patient</h2>
+<p>Tout est rattaché à un patient et à une date. Ce qui concerne une partie du corps est aussi rattaché à une <b>zone</b> : dent 36, œil droit, rétine. C'est cette zone qui permet d'ouvrir le dossier depuis la 3D.</p>
+<div class="tab"><table class="pile"><thead><tr><th>Partie</th><th>Contenu</th><th>Lié à une zone</th></tr></thead><tbody>
+<tr><th>Identité</th><td>Nom, date de naissance, téléphone, contact d'un proche</td><td data-l="Zone">Non</td></tr>
+<tr><th>Allergies et antécédents</th><td>Toujours visibles en haut du dossier, avec « non demandé » différent de « aucune »</td><td data-l="Zone">Non</td></tr>
+<tr><th>Rendez-vous</th><td>Date, heure, motif, arrivée, absence, urgence</td><td data-l="Zone">Non</td></tr>
+<tr><th>Visites</th><td>Motif, examen, note du médecin, décision</td><td data-l="Zone">Si utile</td></tr>
+<tr><th>Maladies</th><td>Nom, stade, début, évolution</td><td data-l="Zone">Oui</td></tr>
+<tr><th>Radios et scanners</th><td>Image ou PDF, date, commentaire, comparaison avant et après</td><td data-l="Zone">Oui</td></tr>
+<tr><th>Soins</th><td>Prévu, en cours, terminé, nombre de séances</td><td data-l="Zone">Oui</td></tr>
+<tr><th>Ordonnances</th><td>Médicaments, dose, durée ; lunettes pour l'ophtalmo</td><td data-l="Zone">Si utile</td></tr>
+<tr><th>Devis</th><td>Lignes, remise, statut, version signée</td><td data-l="Zone">Oui</td></tr>
+<tr><th>Paiements</th><td>Montant, date, mode, reste à payer</td><td data-l="Zone">Non</td></tr>
+</tbody></table></div>
+<p>Au départ, les fichiers acceptés sont JPG, PNG et PDF. Les gros scanners 3D restent dans le logiciel de l'appareil ; on range dans le dossier une image et le compte rendu.</p>
+</section>
+
+<section id="appel"><h2>4. Scénario clé : un patient appelle le soir</h2>
+<p>Le cabinet est fermé, son PC est éteint. Le médecin est chez lui, avec son téléphone.</p>
+<ol class="fil">
+<li><b>21 h 10</b>Un patient appelle : « Docteur, la dent que vous avez soignée me fait très mal. »</li>
+<li><b>5 secondes</b>Le médecin ouvre l'application avec son empreinte et tape deux lettres du nom, ou la fin du numéro.</li>
+<li><b>10 secondes</b>L'écran d'appel affiche l'essentiel : allergies en premier, antécédents, dernière visite, traitement en cours, prochain rendez-vous.</li>
+<li><b>Ensuite</b>Il touche la dent 36 : dernière radio, soin commencé, ordonnance donnée.</li>
+<li><b>Après l'appel</b>Il écrit « À rappeler demain ». La note arrive chez la secrétaire à la prochaine connexion au Wi-Fi du cabinet.</li>
+</ol>
+<h3>Comment, sans cloud</h3>
+<p>Le téléphone garde une copie chiffrée, mise à jour quand il est sur le Wi-Fi du cabinet. Il fonctionne ensuite sans internet.</p>
+<ul>
+<li>La date de la copie est toujours visible : « Dossiers à jour ce soir à 18 h 42 ».</li>
+<li>Le téléphone contient tous les textes. Pour les images, il garde les plus récentes en taille réduite.</li>
+<li><b>Limite à dire au médecin :</b> ce qui est saisi au cabinet après son départ n'est pas sur le téléphone.</li>
+<li><b>Téléphone perdu :</b> la copie reste chiffrée et protégée par code. Sans internet, on ne peut pas l'effacer à distance ; elle se verrouille seule après un délai sans synchronisation, par exemple 14 jours.</li>
+</ul></section>
+
+<section id="trois-d"><h2>5. La 3D ouvre le dossier</h2>
+<p>La 3D n'est pas une décoration. C'est le sommaire du dossier : on clique là où est le problème.</p>
+<div class="vues">
+<figure><img src="{{DENT}}" alt="Gros plan 3D sur la dent 36, en bleu clair, entre ses voisines"><figcaption>Démo dentiste existante, clic sur la dent 36 (bleu clair) : la caméra s'en approche. Données fictives.</figcaption></figure>
+<figure><img src="{{OEIL}}" alt="Œil droit en 3D, vu en coupe, avec le nom de chaque partie"><figcaption>Démo ophtalmo existante, œil droit en coupe. Données fictives.</figcaption></figure>
+</div>
+<h3>Exemple : clic sur la dent 36</h3>
+<div class="tab"><table class="pile"><thead><tr><th>Date</th><th>Type</th><th>Ce que le médecin voit</th></tr></thead><tbody>
+<tr><th>12 déc. 2026</th><td>Visite</td><td>Douleur au chaud. Note du médecin.</td></tr>
+<tr><th>12 déc. 2026</th><td>Radio</td><td>Image à ouvrir en grand ou à comparer avec la précédente.</td></tr>
+<tr><th>12 déc. 2026</th><td>Ordonnance</td><td>Document à relire ou réimprimer.</td></tr>
+<tr><th>12 déc. 2026</th><td>Soin</td><td>Dévitalisation, séance 1 sur 2.</td></tr>
+<tr><th>3 mars 2025</th><td>Soin</td><td>Carie soignée.</td></tr>
+</tbody></table></div>
+<p>Pour l'ophtalmo, un clic sur l'œil droit ouvre son historique. Un second clic sur la rétine ou le cristallin filtre encore.</p>
+<h3>Deux usages, deux affichages</h3>
+<div class="duo">
+<div class="b"><strong>Mode dossier</strong>Pour le médecin : couleur selon l'état, repère sur les zones qui ont un historique, filtre par type et par date.</div>
+<div class="b"><strong>Mode patient</strong>Pendant la consultation : grand modèle, problème mis en évidence, avant et après. Les notes privées, les montants et les autres patients sont cachés.</div>
+</div>
+<p>Une liste classique reste toujours disponible à côté, pour ceux qui vont plus vite sans 3D ou dont le PC est ancien. Le modèle explique, il ne pose pas de diagnostic.</p>
+</section>
+
+<section id="specialites"><h2>Les 10 spécialités du MVP</h2>
+<p>Chaque médecin obtient un système à son nom. Les fonctions sont les mêmes pour tous : dossier, rendez-vous, documents, ordonnances, devis, paiements, écran d'appel. Seuls changent le modèle 3D, les zones à toucher et les écrans d'examen.</p>
+<div class="tab"><table class="pile spe"><thead><tr><th>Spécialité</th><th>Modèle 3D</th><th>Zones à toucher</th><th>Écrans propres</th></tr></thead><tbody>
+<tr><th>1. Dentiste<span class="lg" lang="ar" dir="rtl">طبيب أسنان</span><span class="lg" lang="en">Dentist</span></th><td data-l="Modèle 3D">Bouche</td><td data-l="Zones">32 dents, racines, gencives</td><td data-l="Écrans">Schéma dentaire, plan de soins par dent, devis</td></tr>
+<tr><th>2. Ophtalmologue<span class="lg" lang="ar" dir="rtl">طبيب عيون</span><span class="lg" lang="en">Ophthalmologist</span></th><td data-l="Modèle 3D">Œil</td><td data-l="Zones">Œil droit ou gauche, cornée, cristallin, rétine, macula, nerf</td><td data-l="Écrans">Vue, tension de l'œil, lunettes, simulation de la vue</td></tr>
+<tr><th>3. Dermatologue<span class="lg" lang="ar" dir="rtl">طبيب جلدية</span><span class="lg" lang="en">Dermatologist</span></th><td data-l="Modèle 3D">Corps, couche peau</td><td data-l="Zones">Visage, cuir chevelu, bras, mains, dos, jambes ; coupe de la peau</td><td data-l="Écrans">Photos datées de la même zone, comparaison avant et après, taille de la lésion</td></tr>
+<tr><th>4. Cardiologue<span class="lg" lang="ar" dir="rtl">طبيب قلب</span><span class="lg" lang="en">Cardiologist</span></th><td data-l="Modèle 3D">Cœur</td><td data-l="Zones">Quatre cavités, valves, artères coronaires, aorte</td><td data-l="Écrans">Tension, ECG et échographie en image ou PDF, facteurs de risque, traitement</td></tr>
+<tr><th>5. Gynécologue<span class="lg" lang="ar" dir="rtl">طبيب نساء وتوليد</span><span class="lg" lang="en">Gynecologist</span></th><td data-l="Modèle 3D">Bassin féminin, schéma médical</td><td data-l="Zones">Utérus, col, trompes, ovaires</td><td data-l="Écrans">Suivi de grossesse, date prévue, échographies, frottis et contrôles</td></tr>
+<tr><th>6. Pédiatre<span class="lg" lang="ar" dir="rtl">طبيب أطفال</span><span class="lg" lang="en">Pediatrician</span></th><td data-l="Modèle 3D">Corps, taille enfant</td><td data-l="Zones">Tête, oreilles, gorge, poitrine, ventre, membres</td><td data-l="Écrans">Courbes de poids et de taille, vaccins, parent responsable</td></tr>
+<tr><th>7. ORL<span class="lg" lang="ar" dir="rtl">طبيب أنف وأذن وحنجرة</span><span class="lg" lang="en">ENT Specialist</span></th><td data-l="Modèle 3D">Tête en coupe</td><td data-l="Zones">Oreille droite ou gauche, nez, sinus, gorge, larynx</td><td data-l="Écrans">Audiogramme par oreille, compte rendu d'endoscopie</td></tr>
+<tr><th>8. Urologue<span class="lg" lang="ar" dir="rtl">طبيب مسالك بولية</span><span class="lg" lang="en">Urologist</span></th><td data-l="Modèle 3D">Appareil urinaire</td><td data-l="Zones">Rein droit ou gauche, uretères, vessie, prostate</td><td data-l="Écrans">Calculs : place et taille, analyses, suivi du PSA</td></tr>
+<tr><th>9. Orthopédiste<span class="lg" lang="ar" dir="rtl">طبيب عظام</span><span class="lg" lang="en">Orthopedic Specialist</span></th><td data-l="Modèle 3D">Corps, couche squelette</td><td data-l="Zones">Épaule, coude, main, colonne, hanche, genou, cheville</td><td data-l="Écrans">Radios par os, mobilité, plâtre, opération et rééducation</td></tr>
+<tr><th>10. Médecin généraliste<span class="lg" lang="ar" dir="rtl">طبيب عام</span><span class="lg" lang="en">General Practitioner</span></th><td data-l="Modèle 3D">Corps, couche organes</td><td data-l="Zones">Tête, gorge, poumons, cœur, ventre, dos, membres</td><td data-l="Écrans">Tension, poids, maladies chroniques, certificats, lettre au spécialiste</td></tr>
+</tbody></table></div>
+<p>Ce contenu est une proposition de départ. Un médecin de chaque spécialité doit le relire avant toute vente.</p>
+<h3>5 métiers d'abord</h3>
+<p>Le MVP contient la bouche, l'œil, le corps, ses organes et le cœur en 3D. Gynécologue, pédiatre, ORL, urologue et orthopédiste viendront ensuite, avec le même système commun.</p>
+<h3>Points sensibles</h3>
+<ul>
+<li><b>Gynécologue et urologue :</b> schémas médicaux sobres, documents visibles par le médecin seulement au départ.</li>
+<li><b>Dermatologue :</b> les photos de peau peuvent montrer un visage. Accord du patient noté, photos jamais dans la galerie du téléphone.</li>
+<li><b>Pédiatre :</b> le parent responsable est noté dans le dossier. Les courbes et le calendrier des vaccins doivent venir de sources officielles.</li>
+</ul></section>
+
+<section id="config"><h2>6. Le configurateur</h2>
+<p><b>Idée proposée, à valider :</b> au lieu de remplir un formulaire froid, le médecin voit une pièce vide devenir son cabinet. Le croquis en haut de page en donne le principe.</p>
+<div class="tab"><table class="pile"><thead><tr><th>Le médecin répond</th><th>Le cabinet 3D réagit</th><th>Ce que cela règle dans le logiciel</th></tr></thead><tbody>
+<tr><th>1. Nom et ville</th><td>L'enseigne s'allume avec son nom</td><td>En-tête des écrans et des documents</td></tr>
+<tr><th>2. Spécialité</th><td>Le matériel de sa spécialité arrive dans la pièce</td><td>Module, zones 3D, maladies, soins</td></tr>
+<tr><th>3. Couleur</th><td>Murs, meubles et écran changent ensemble</td><td>Variables globales du thème</td></tr>
+<tr><th>4. Postes de travail</th><td>Le bureau de la secrétaire apparaît, si besoin</td><td>Nombre de PC et comptes</td></tr>
+<tr><th>5. Desktop ou cloud</th><td>Un boîtier s'allume dans la pièce, ou un lien part vers l'extérieur</td><td>Type d'installation</td></tr>
+<tr class="pris"><th>6. Découvrir</th><td>La caméra entre dans l'écran du cabinet</td><td>Le vrai logiciel s'ouvre, à son nom, avec des patients fictifs</td></tr>
+<tr><th>7. Prix et réservation</th><td>Le cabinet terminé reste visible</td><td>Récapitulatif, puis demande d'installation</td></tr>
+</tbody></table></div>
+<ul>
+<li>Le médecin peut revenir sur un choix sans perdre les autres.</li>
+<li>Sur mobile, la scène est plus légère et le formulaire passe dessous. Sans 3D disponible, une image fixe la remplace.</li>
+<li>Le site demande des informations sur le cabinet, jamais sur de vrais patients.</li>
+<li>Première version : bouton « Réserver mon installation », sans paiement en ligne.</li>
+</ul>
+<h3>Prix à afficher</h3>
+<p>Conseils donnés avant ce projet, non validés et non testés auprès de médecins.</p>
+<div class="tab"><table class="pile"><thead><tr><th>Spécialité</th><th>Installation</th><th>Par mois</th><th>Total de la première année</th></tr></thead><tbody>
+<tr><th>Dentiste</th><td data-l="Installation">400 DT</td><td data-l="Par mois">90 DT</td><td data-l="Première année">1 480 DT</td></tr>
+<tr><th>Ophtalmo</th><td data-l="Installation">500 DT</td><td data-l="Par mois">120 DT</td><td data-l="Première année">1 940 DT</td></tr>
+<tr><th>Les 8 autres</th><td data-l="Installation">À fixer</td><td data-l="Par mois">À fixer</td><td data-l="Première année">À fixer</td></tr>
+</tbody></table></div>
+<p>Offre de lancement évoquée : 200 DT pour les 3 premiers cabinets. Reste à préciser si ce montant remplace l'installation seule ou aussi les premiers mois. Le prix du cloud n'est pas fixé.</p>
+</section>
+
+<section id="archi"><h2>7. Architecture et technologies</h2>
+<h3>Un seul logiciel, une fiche par cabinet</h3>
+<p>On ne génère pas un code différent pour chaque médecin : une correction devrait alors être refaite partout. Le configurateur produit une petite fiche, et le logiciel la lit au démarrage.</p>
+<pre>{
+  "cabinet":    { "nom": "Cabinet Dr Exemple", "ville": "Sousse" },
+  "specialite": "dentiste",
+  "theme":      { "principal": "#0b6b63" },
+  "postes":     2,
+  "mode":       "desktop"
+}</pre>
+<div class="schema">
+<div class="b"><strong>Fiche du cabinet</strong>Nom, couleur, tarifs, droits, postes</div>
+<div class="b k"><strong>Noyau commun</strong>Patients, visites, documents, rendez-vous, devis, paiements, comptes, sauvegarde<span>Écrit une fois pour toutes les spécialités</span></div>
+<div class="b"><strong>Module de spécialité</strong>Modèle 3D, zones, maladies, soins, écrans d'examen<span>10 modules pour le MVP</span></div>
+</div>
+
+<h3>Installation recommandée au cabinet</h3>
+<div class="schema">
+<div class="b"><strong>PC secrétaire</strong>Même application, sans base de données sur ce poste</div>
+<div class="b k"><strong>PC principal</strong>Application du médecin, serveur du cabinet, base chiffrée et fichiers chiffrés<span>Il doit être allumé pendant les heures de travail</span></div>
+<div class="b"><strong>Téléphone du médecin</strong>Copie chiffrée, utilisable hors du cabinet</div>
+<p class="lien">Les trois communiquent par le réseau du cabinet, en liaison chiffrée. Chaque appareil est autorisé une fois par le médecin, avec un code affiché sur le PC principal.</p>
+<div class="b large"><strong>Sauvegarde chiffrée</strong>Chaque jour, sur deux disques externes utilisés en alternance, dont un rangé hors du cabinet</div>
+</div>
+
+<h3>Choix 1 : l'application desktop</h3>
+<div class="tab"><table class="pile"><thead><tr><th>Solution</th><th>Pour</th><th>Contre</th></tr></thead><tbody>
+<tr class="pris"><th>Electron, recommandé</th><td>Reprend le JavaScript et la 3D des démos. Un seul langage pour l'écran et le serveur. Même moteur d'affichage sur tous les PC.</td><td>Installation lourde, souvent plus de 100 Mo. Plus de mémoire utilisée.</td></tr>
+<tr><th>Tauri</th><td>Installation bien plus légère. Mises à jour signées obligatoires.</td><td>Demande du Rust, ou un serveur Node ajouté à côté. Dépend du composant WebView2 de Windows.</td></tr>
+<tr><th>Serveur local et navigateur</th><td>Rien à installer sur le deuxième PC.</td><td>Alertes de certificat à gérer sur chaque appareil. Moins intégré : impression, fichiers, fermeture automatique.</td></tr>
+</tbody></table></div>
+
+<h3>Choix 2 : le partage entre deux PC</h3>
+<div class="tab"><table class="pile"><thead><tr><th>Solution</th><th>Pour</th><th>Contre</th></tr></thead><tbody>
+<tr class="pris"><th>Petit serveur local et SQLite, recommandé</th><td>Un seul programme touche à la base. Simple à installer et à sauvegarder. Suffisant pour quelques postes.</td><td>Si le PC principal est éteint, la secrétaire ne peut pas travailler.</td></tr>
+<tr><th>Fichier SQLite dans un dossier partagé</th><td>Rapide à mettre en place.</td><td>À éviter : SQLite déconseille cet usage direct par le réseau, avec un risque d'abîmer la base.</td></tr>
+<tr><th>PostgreSQL au cabinet</th><td>Très solide, prêt pour beaucoup de postes.</td><td>Un serveur de plus à installer et à dépanner chez chaque médecin.</td></tr>
+</tbody></table></div>
+
+<h3>Choix 3 : les radios et documents</h3>
+<div class="tab"><table class="pile"><thead><tr><th>Solution</th><th>Pour</th><th>Contre</th></tr></thead><tbody>
+<tr class="pris"><th>Dossier de fichiers chiffrés, recommandé</th><td>La base reste petite et rapide. Seuls les nouveaux fichiers sont copiés à chaque sauvegarde.</td><td>Il faut vérifier que la base et les fichiers restent d'accord.</td></tr>
+<tr><th>Fichiers dans la base</th><td>Un seul bloc à sauvegarder.</td><td>Base très lourde après quelques années d'images.</td></tr>
+<tr><th>Dossier Windows simple</th><td>Facile à ouvrir.</td><td>Radios lisibles par tous ceux qui utilisent le PC.</td></tr>
+</tbody></table></div>
+
+<h3>Protection et vie du logiciel</h3>
+<div class="tab"><table class="pile"><tbody>
+<tr><th>Chiffrement</th><td>Base chiffrée avec SQLCipher (AES 256 bits), fichiers chiffrés un par un, échanges chiffrés sur le réseau. La clé est protégée par Windows. Cela ne protège pas contre un virus déjà actif dans la session du médecin : antivirus et mises à jour Windows restent nécessaires.</td></tr>
+<tr><th>Clé de secours</th><td>Une feuille à imprimer à l'installation et à mettre sous clé. Sans elle ni le PC, les sauvegardes sont illisibles, même par le vendeur.</td></tr>
+<tr><th>Mots de passe</th><td>Un compte par personne, jamais de compte partagé. Stockage avec Argon2id, blocage progressif après plusieurs erreurs, verrouillage de l'écran après inactivité.</td></tr>
+<tr><th>Sauvegarde</th><td>Automatique chaque jour. Alerte rouge après 2 jours sans copie. Essai de restauration à l'installation, puis chaque mois.</td></tr>
+<tr><th>Mises à jour</th><td>Fichiers signés, proposés hors des consultations. Sauvegarde automatique avant, retour possible à la version précédente. Le PC principal passe en premier. Sans internet : installation par clé USB.</td></tr>
+<tr><th>Fin d'abonnement</th><td>Le médecin garde toujours la lecture et l'export de ses dossiers. On ne bloque jamais l'accès aux données d'un patient.</td></tr>
+</tbody></table></div>
+<h3>Le téléphone</h3>
+<p>Une page web ouverte sur l'adresse locale du cabinet ne peut pas s'installer hors ligne sans HTTPS reconnu. Il faut donc une vraie application. Capacitor permet de réutiliser nos écrans web. Je propose Android d'abord ; pour iPhone, le programme développeur Apple coûte 99 $ par an et la distribution est plus contrôlée.</p>
+<h3>Et le cloud</h3>
+<p>Il n'est pas décidé. Le configurateur peut proposer « Cloud, sur demande » pour mesurer l'intérêt. Le noyau passe déjà par un serveur, ce qui facilitera ce choix, mais un cloud demandera un vrai travail à part : hébergement, surveillance, séparation des cabinets et règles sur les données de santé.</p>
+</section>
+
+<section id="mvp"><h2>8. Le MVP et l'ordre de développement</h2>
+<h3>Ce qui existe déjà</h3>
+<div class="tab"><table class="pile"><thead><tr><th>Élément des démos</th><th>Réutilisation</th></tr></thead><tbody>
+<tr><th>Bouche 3D<br><span class="src">Dentiste-Demo/src/mouth.js</span></th><td><span class="e oui">Tel quel.</span> 32 dents cliquables, racines, états et repères.</td></tr>
+<tr><th>Œil 3D<br><span class="src">Ophtalmo-Demo/src/eye.js</span></th><td><span class="e oui">Tel quel.</span> Extérieur, coupe, fond d'œil, sept parties cliquables. Forme à valider par un ophtalmologue.</td></tr>
+<tr><th>Simulation de la vue<br><span class="src">Ophtalmo-Demo/src/vision.js</span></th><td><span class="e oui">Tel quel</span>, comme option du mode patient, après avis médical.</td></tr>
+<tr><th>Affichage fluide<br><span class="src">Cabinet-UI/fluide.js</span></th><td><span class="e oui">Tel quel.</span> Met à jour l'écran sans clignoter.</td></tr>
+<tr><th>Habillage<br><span class="src">Cabinet-UI/moderne.css et les deux style.css</span></th><td><span class="e att">À adapter.</span> Les couleurs principales sont déjà des variables, mais beaucoup d'autres sont écrites en dur. Il faut les relier au thème.</td></tr>
+<tr><th>Listes médicales<br><span class="src">Ophtalmo-Demo/src/data.js</span></th><td><span class="e att">À adapter.</span> Bon modèle pour les modules de spécialité. Côté dentiste, les listes sont encore mélangées aux écrans.</td></tr>
+<tr><th>Écrans et calculs<br><span class="src">les deux app.js</span></th><td><span class="e att">À réécrire en commun.</span> Secrétaire, devis, paiements, fiche de soins et tableau de bord fonctionnent, mais le code est en double.</td></tr>
+<tr><th>Assemblage<br><span class="src">les deux build.mjs</span></th><td><span class="e att">Pour le prototype seulement.</span> Il emprunte esbuild et three.js à des dossiers voisins.</td></tr>
+<tr><th>Stockage et synchronisation</th><td><span class="e att">À remplacer.</span> Les données sont dans un seul navigateur, sans compte ni sauvegarde.</td></tr>
+</tbody></table></div>
+<p><b>Ce qui manque dans les deux :</b> radios et documents, ordonnances de médicaments, droits par rôle, agenda sur plusieurs jours, historique par dent ou par œil, écran d'appel. Aujourd'hui, un clic sur une dent ouvre surtout le constat et les soins à ajouter.</p>
+
+<h3>Écrans du MVP</h3>
+<p>Une version de démonstration, avec des patients fictifs. Elle sert à convaincre avant de construire le logiciel installé.</p>
+<ol>
+<li><b>Générateur :</b> métier, nom, couleur, ambiance, actes et prix, avec l'aperçu en direct.</li>
+<li><b>Médecin :</b> la 3D ; toucher une zone ouvre son histoire, ajoute un constat, une note, une image ou un acte.</li>
+<li><b>Secrétaire :</b> agenda, arrivée, paiement, reçu, prochain rendez-vous, sans dossier médical.</li>
+<li><b>Fichier créé :</b> un seul fichier à télécharger, qui marche sans internet.</li>
+</ol>
+<p><b>Remis à plus tard :</b> le bouton « Réserver » et les tarifs, le cabinet 3D animé, les droits par rôle avec mot de passe et l'écran d'appel sur téléphone.</p>
+
+<div class="duo">
+<div class="b"><strong>Limites du MVP</strong>Pas de vrai patient, pas de paiement en ligne, pas de vraie sécurité, pas de réseau entre deux PC, pas d'application téléphone. Filigrane DÉMO partout.</div>
+<div class="b"><strong>Ce qui attend</strong>Cloud, iPhone, spécialités au-delà des 10, Algérie et Maroc, rappels par SMS, lecture directe des appareils de radio, plusieurs médecins ou plusieurs cabinets, assurance maladie, patente.</div>
+</div>
+
+<h3>Ordre de développement</h3>
+<div class="tab"><table class="pile"><thead><tr><th>Tâche</th><th>Résultat visible</th><th>On continue si</th></tr></thead><tbody>
+<tr class="pris"><th>1. Site générateur (fait)</th><td>Métier, nom, style, prix, puis le système à télécharger</td><td>Le résultat vous plaît</td></tr>
+<tr class="pris"><th>2. 5 modèles (fait)</th><td>Dentiste, ophtalmologue, dermatologue, cardiologue, généraliste</td><td>Les 5 modèles vous plaisent</td></tr>
+<tr class="pris"><th>3. Montrer à 5 médecins</th><td>Leurs réponses sur l'usage et le prix</td><td>Au moins 2 veulent réserver</td></tr>
+<tr><th>Ensuite seulement</th><td>Vrai logiciel : desktop, deux PC, téléphone Android, puis un cabinet pilote</td><td>Démarches sur les données et contenu médical validés</td></tr>
+</tbody></table></div>
+<p>L'avancement se suit dans <a href="suivi.html">la fiche de suivi</a>. L'installation d'outils sera demandée avant le vrai logiciel.</p>
+
+<h3>Critères de réussite</h3>
+<p>Seuils proposés, à mesurer.</p>
+<ul>
+<li>Un médecin crée son aperçu seul en moins de 3 minutes.</li>
+<li>Depuis l'ouverture du dossier, la radio d'une dent s'ouvre en 2 clics (vrai logiciel).</li>
+<li>Sur téléphone, en mode avion, un patient est retrouvé en moins de 10 secondes parmi 5 000 dossiers fictifs (vrai logiciel).</li>
+<li>Une fiche saisie par la secrétaire apparaît chez le médecin en moins de 2 secondes (vrai logiciel).</li>
+<li>La secrétaire ne peut ouvrir ni la recette ni les notes, même en changeant l'adresse de l'écran (vrai logiciel).</li>
+<li>Une sauvegarde est restaurée sur un autre PC, sans perte (vrai logiciel).</li>
+</ul></section>
+
+<section id="risques"><h2>9. Risques et questions ouvertes</h2>
+<h3>Vérifié</h3>
+<ul>
+<li>Les deux démos fonctionnent avec des données fictives ; leur code a été relu pour ce document.</li>
+<li>La loi tunisienne 2004-63, lue dans sa version française en ligne, dit notamment :
+<ul>
+<li>article 7 : tout traitement de données personnelles demande une déclaration préalable à l'INPDP ; sans opposition sous un mois, elle est acceptée ;</li>
+<li>article 63 : les données de santé sont traitées par des médecins ou des personnes tenues au secret professionnel ; leur communication à d'autres passe par une autorisation de l'INPDP ;</li>
+<li>article 52 : un transfert à l'étranger demande une autorisation. C'est important pour un cloud étranger ;</li>
+<li>article 20 : un sous-traitant engage aussi sa responsabilité civile ;</li>
+<li>article 45 : la destruction des données en fin de conservation suit une procédure formelle.</li>
+</ul></li>
+<li>Les documentations officielles de SQLite, Electron, Tauri et Capacitor confirment les principaux points techniques cités plus haut.</li>
+</ul>
+<h3>Hypothèses, pas encore prouvées</h3>
+<ul>
+<li>Les médecins accepteront ces prix et préféreront le desktop.</li>
+<li>La 3D fait gagner du temps, au-delà de l'effet de démonstration.</li>
+<li>Des pages publiques montrent des dossiers partagés déjà vendus en Tunisie : MedOrdo, Olycab, Smartdoc, Medwin, NaviCare, Medora, Kabinet+. Un schéma dentaire 3D est annoncé au Maroc : Bassma, DentaPlus. Aucun n'a été testé.</li>
+<li>Rien n'a été trouvé en Tunisie qui réunisse spécialité, dossier 3D et aperçu avant achat. Ce n'est pas une preuve d'exclusivité.</li>
+</ul>
+<h3>Risques principaux</h3>
+<div class="tab"><table class="pile"><thead><tr><th>Risque</th><th>Réponse prévue</th></tr></thead><tbody>
+<tr><th>Démarches sur les données de santé mal comprises</th><td>Aucun vrai patient avant une réponse claire de l'INPDP ou d'un juriste. La délibération n° 4 de 2018 sur la santé et les changements récents de la loi n'ont pas pu être lus.</td></tr>
+<tr><th>Erreur dans le contenu médical</th><td>Relecture par un médecin de chaque spécialité avant toute vente.</td></tr>
+<tr><th>10 spécialités, mais aucune assez profonde</th><td>Dentiste et ophtalmo sont complets. Les autres restent simples, puis on approfondit seulement celles que les médecins demandent.</td></tr>
+<tr><th>Perte de données</th><td>Sauvegarde quotidienne, alerte et restauration testée devant le médecin.</td></tr>
+<tr><th>Trop de dépannage sur place</th><td>Installation unique, vérification automatique du PC, nombre limité de pilotes.</td></tr>
+<tr><th>PC ancien</th><td>3D allégée et liste classique. Test sur un PC modeste dès la tâche 1.</td></tr>
+<tr><th>Alerte Windows à l'installation</th><td>Certificat de signature à prévoir. Son coût et sa disponibilité depuis la Tunisie restent à vérifier.</td></tr>
+</tbody></table></div>
+<h3>Questions à poser aux médecins</h3>
+<ul>
+<li>Quel PC reste allumé toute la journée ? Quel système utilise chaque poste ?</li>
+<li>Android ou iPhone ? Accepteraient-ils des dossiers chiffrés sur ce téléphone ?</li>
+<li>Comment les radios sortent-elles des appareils : image, PDF, autre format ?</li>
+<li>Faut-il reprendre les anciens dossiers papier ou un ancien logiciel ?</li>
+</ul></section>
+
+<section id="valider"><h2>Décisions à prendre</h2>
+<div class="tab"><table class="pile"><thead><tr><th>Sujet</th><th>Ma recommandation</th></tr></thead><tbody>
+<tr><th>Premier développement</th><td>Le site simple, le corps 3D, puis 5 médecins</td></tr>
+<tr><th>Les 10 spécialités</th><td>5 dans le MVP, 5 après l'avis des premiers médecins</td></tr>
+<tr><th>Concept du site</th><td>Un cabinet dessiné, comme en haut de page ; la version 3D animée plus tard</td></tr>
+<tr><th>Installation</th><td>Desktop d'abord, cloud « sur demande »</td></tr>
+<tr><th>Appel du soir</th><td>Copie chiffrée sur Android, synchronisée au cabinet</td></tr>
+<tr><th>Recette</th><td>Médecin seulement ; caisse du jour pour la secrétaire</td></tr>
+<tr><th>Technologie</th><td>Electron, petit serveur local, SQLite chiffré, dossier de fichiers chiffrés</td></tr>
+</tbody></table></div>
+<p>Le nom du produit, les prix définitifs et l'offre de lancement peuvent attendre les réponses des médecins.</p>
+<div class="q"><p>Validez-vous ce cahier des charges pour commencer la tâche 1, le site simple ?</p></div>
+<h3>Sources consultées</h3>
+<p class="src"><a href="https://www.ins.tn/sites/default/files/2020-04/Loi%2063-2004%20Fr.pdf">Loi 2004-63</a>, <a href="https://sqlite.org/useovernet.html">SQLite et le réseau</a>, <a href="https://www.zetetic.net/sqlcipher/">SQLCipher</a>, <a href="https://www.electronjs.org/docs/latest/api/safe-storage">Electron, protection des clés</a>, <a href="https://www.electronjs.org/docs/latest/tutorial/code-signing">Electron, signature</a>, <a href="https://v2.tauri.app/plugin/updater/">Tauri, mises à jour</a>, <a href="https://developer.mozilla.org/en-US/docs/Web/Security/Secure_Contexts/features_restricted_to_secure_contexts">MDN, contextes sécurisés</a>, <a href="https://capacitorjs.com/docs">Capacitor</a>, <a href="https://developer.apple.com/programs/">Apple Developer</a>, <a href="https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html">OWASP, mots de passe</a>. Les tailles d'installation viennent de comparatifs tiers. Consultation : 26 décembre 2026.</p>
+</section>
+</main></div>
+<script>
+// Croquis isométrique : montre le principe du configurateur et du thème par variable globale
+const S=34,px=(x,y,z)=>[((x-y)*.866*S).toFixed(1),(((x+y)*.5-z)*S).toFixed(1)].join(),poly=(p,f,o='')=>`<polygon points="${p.map(a=>px(...a)).join(' ')}" fill="${f}" ${o}/>`;
+const t=(p,c='#fff')=>`color-mix(in srgb,var(--t) ${p}%,${c})`,N=(a,b,c)=>[a,b,c],BL=N('#fff','#dfe6e4','#c6d1ce'),BO=N('#d9b48a','#c39a6d','#a98157'),TH=N(t(75),t(100),t(78,'#000')),SO=N('#48545a','#333d42','#252d31');
+const box=(x,y,z,w,d,h,[a,b,c],o='')=>poly([[x,y,z+h],[x+w,y,z+h],[x+w,y+d,z+h],[x,y+d,z+h]],a,o)+poly([[x,y+d,z],[x+w,y+d,z],[x+w,y+d,z+h],[x,y+d,z+h]],b,o)+poly([[x+w,y,z],[x+w,y+d,z],[x+w,y+d,z+h],[x+w,y,z+h]],c,o);
+const E={spe:'dent',ins:'desktop'},esc=s=>s.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt()+';'),nom=document.getElementById('nom'),G={
+dent:()=>box(2.3,3.2,0,1.5,.8,.25,SO)+box(2.7,3.35,.25,.6,.5,.5,BL)+box(1.5,3,.75,3,1.1,.28,TH)+box(1,3,1,.75,1.1,.75,TH)+box(.8,3.25,1.7,.4,.6,.35,TH)+box(4.3,2.2,0,.16,.16,3.3,BL)+box(2.9,2.2,3.2,1.5,.16,.14,BL)+box(2.6,2.05,2.95,.6,.5,.22,N('#fffbe0','#efe6b4','#dcd29b'))+box(3.3,4.6,0,.9,.6,1,BL)+box(3.4,4.7,1,.7,.4,.06,SO),
+oeil:()=>box(1.5,3.2,0,.9,.9,.2,SO)+box(1.8,3.5,.2,.3,.3,.5,BL)+box(1.1,3,1,.28,1.2,1.3,TH)+box(1.35,3,.7,1.2,1.2,.28,TH)+box(3.5,3.3,0,.3,.5,1.25,BL)+box(3.1,2.9,1.25,1.1,1.4,.12,BL)+box(3.5,3.4,1.37,.35,.35,.6,SO)+box(3.2,3.35,1.95,1,.45,.35,SO)+box(3.1,3.2,2.3,.25,.75,.3,TH)+box(4.2,3.45,2.03,.28,.24,.18,BL)};
+G.autre=()=>box(1.2,2.9,0,3.2,1.2,.75,BL)+box(1.2,2.9,.75,3.2,1.2,.25,TH)+box(1.2,2.95,1,.8,1.1,.22,N('#fff','#e8eeec','#d5dddb'))+box(3.6,4.7,0,.8,.6,1,BL)+box(3.65,4.95,1,.7,.12,.55,SO);
+const tr=d=>'<g fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">'+d+'</g>',ICO={
+derm:tr('<path d="M-22-6Q-11-14 0-6T22-6M-22 6Q-11-2 0 6T22 6M-22 18Q-11 10 0 18T22 18"/>')+'<circle cx="8" cy="-15" r="4.5" fill="#fff"/>',
+cardio:'<path d="M0 19C-30-2-20-20-9-18-3-17 0-12 0-9 0-12 3-17 9-18 20-20 30-2 0 19z" fill="#fff"/>',
+gyn:tr('<path d="M-18-6Q-14-15-7-10Q0-6 7-10Q14-15 18-6M-7-10Q-8 2-3 7V18M7-10Q8 2 3 7V18"/>')+'<circle cx="-18" cy="-1" r="4.5" fill="#fff"/><circle cx="18" cy="-1" r="4.5" fill="#fff"/>',
+ped:tr('<circle r="17"/><path d="M-6 6Q0 11 6 6M0-17Q7-14 3-9"/>')+'<circle cx="-6" cy="-2" r="2.5" fill="#fff"/><circle cx="6" cy="-2" r="2.5" fill="#fff"/>',
+orl:tr('<path d="M-12-2C-14-24 14-24 13-4 12 6 4 6 3 13 2 22-9 21-9 13M-4-3C-4-12 6-11 5-4 4 1-2 1-2 6"/>'),
+uro:'<path d="M-8-16C-24-18-24 6-10 4-4 2-10-4-7-8-5-11-4-15-8-16zM8-16C24-18 24 6 10 4 4 2 10-4 7-8 5-11 4-15 8-16z" fill="#fff"/>'+tr('<path d="M-7 0Q-5 8-3 12M7 0Q5 8 3 12"/>')+'<circle cy="16" r="6" fill="#fff"/>',
+ortho:'<g transform="rotate(35)" fill="#fff"><rect x="-4" y="-13" width="8" height="26"/><circle cx="-5" cy="-15" r="6"/><circle cx="5" cy="-15" r="6"/><circle cx="-5" cy="15" r="6"/><circle cx="5" cy="15" r="6"/></g>',
+gen:'<circle cy="-15" r="6" fill="#fff"/><path d="M-11 9V-1Q-11-7-4-7H4Q11-7 11-1V9H6V21H-6V9z" fill="#fff"/>'};
+const DENT='<path d="M0-13C-5-17-14-16-14-6-14 1-10 3-9 10-8 17-7 20-4 20-1 20-2 9 0 9S1 20 4 20C7 20 8 17 9 10 10 3 14 1 14-6 14-16 5-17 0-13z" fill="#fff"/>',OEIL='<path d="M-24 0Q0-22 24 0 0 22-24 0z" fill="#fff"/><circle r="9.500" style="fill:var(--t)"/><circle r="4.200" fill="#12201e"/>';
+function dessine(){
+ const m=(x,y,z,d)=>`transform="matrix(.866 ${d} 0 1 ${px(x,y,z)})"`,n=esc(nom.value.trim()||'Votre cabinet');
+ let h=poly([[0,0,0],[10,0,0],[10,8,0],[0,8,0]],'#e9ddcb')+poly([[0,0,0],[5.2,0,0],[5.2,8,0],[0,8,0]],t(16))+poly([[0,8,-.25],[10,8,-.25],[10,8,0],[0,8,0]],t(35,'#0a1414'))+poly([[10,0,-.25],[10,8,-.25],[10,8,0],[10,0,0]],t(25,'#0a1414'));
+ h+=poly([[0,0,0],[10,0,0],[10,0,5],[0,0,5]],t(30))+poly([[0,0,0],[0,8,0],[0,8,5],[0,0,5]],t(18));
+ h+=poly([[2,0,3.35],[9,0,3.35],[9,0,4.45],[2,0,4.45]],'var(--t)')+`<text ${m(5.5,0,3.7,.5)} text-anchor="middle" fill="#fff" font-size="${Math.min(23,390/Math.max(n.length,12))}" font-weight="600" font-family="Bahnschrift,Segoe UI,sans-serif">${n}</text>`;
+ h+=poly([[0,1.3,1.7],[0,5.6,1.7],[0,5.6,4.2],[0,1.3,4.2]],'#1c2a2b')+poly([[0,1.45,1.85],[0,5.45,1.85],[0,5.45,4.05],[0,1.45,4.05]],t(80,'#0a1414'))+`<g ${m(0,3.45,2.95,-.5)}><g transform="translate(-26 0) scale(1.05)">${E.spe==='dent'?DENT:E.spe==='oeil'?OEIL:ICO[E.spe]}</g><path d="M14-18H52M14-4H46M14 10H52" stroke="#fff" stroke-opacity=".75" stroke-width="5" stroke-linecap="round"/></g>`;
+ h+=(G[E.spe]||G.autre)();
+ h+=box(5.2,0,0,.08,4.2,2.6,N(t(40),t(40),t(40)),'opacity=".42"');
+ h+=box(8,3.7,0,.75,.7,.75,TH)+box(8,3.7,.75,.75,.12,.8,TH)+box(6.3,5,0,3.1,1.15,1.2,BO)+box(6.2,4.9,1.2,3.3,1.35,.1,BL)+box(7.2,5.4,1.3,1.1,.14,.8,SO)+box(8.7,5.4,1.3,.4,.5,.06,BL);
+ const on=E.ins==='desktop',L=px(1,6.9,.9).split(',');
+ h+=on?box(.4,6.3,0,.75,.75,1.35,SO)+`<circle cx="${L[0]}" cy="${L[1]}" r="4" fill="#8ff0b8"/>`:`<path d="M${px(.8,6.6,.1)}L${px(.8,6.6,4.4)}" stroke="#fff" stroke-width="2.500" stroke-dasharray="3 7" stroke-linecap="round"/><g transform="translate(${px(.8,6.6,5)})"><path d="M-30 14a13 13 0 0 1 2-26 19 19 0 0 1 36-4 15 15 0 0 1 18 14 9 9 0 0 1-3 16z" fill="#fff"/></g>`;
+ document.getElementById('iso').innerHTML=h;
+}
+nom.oninput=dessine;
+document.getElementById('spe').onchange=e=>{E.spe=e.target.value;dessine();};
+for(const id of ['coul','ins'])document.getElementById(id).onclick=e=>{const b=e.target.closest('button');if(!b)return;for(const x of b.parentNode.children)x.setAttribute('aria-pressed',x===b);if(id==='coul')document.documentElement.style.setProperty('--t',b.dataset.v);else E[id]=b.dataset.v;dessine();};
+dessine();
+</script>
+</body></html>
