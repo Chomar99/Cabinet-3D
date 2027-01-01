@@ -35,11 +35,11 @@ export function plan(mode: Mode, moment: Moment): Plan {
   if (mode === 'desktop') {
     if (moment === 'soir') return { medecin: off('Éteint'), secretaire: off('Éteint'), centre: off('Éteint, dossiers à l’abri'), telephone: on('Copie chiffrée du jour'), verdict: 'Le cabinet est fermé. Le médecin retrouve le dossier sur son téléphone, même sans internet. Ce qui a été saisi après son départ n’y est pas.' };
     const c = moment === 'coupure';
-    return { medecin: on(c ? 'Travaille normalement' : 'Dossier complet'), secretaire: on(c ? 'Travaille normalement' : 'Agenda et caisse'), centre: on('Copie chaque jour'), telephone: on('Se met à jour par Wi-Fi'), verdict: c ? 'Internet est coupé, rien ne s’arrête. Les PC se parlent par le réseau du cabinet.' : 'Les dossiers restent sur le PC du médecin. Ce PC doit rester allumé pendant les heures de travail.' };
+    return { medecin: on(c ? 'Travaille normalement' : 'Dossier complet'), secretaire: on(c ? 'Travaille normalement' : 'Agenda, caisse'), centre: on('Copie chaque jour'), telephone: on('Se met à jour par Wi-Fi'), verdict: c ? 'Internet est coupé, rien ne s’arrête. Les PC se parlent par le réseau du cabinet.' : 'Les dossiers restent sur le PC du médecin. Ce PC doit rester allumé pendant les heures de travail.' };
   }
   if (moment === 'soir') return { medecin: off('Éteint'), secretaire: off('Éteint'), centre: on('Toujours en ligne'), telephone: on('Dossier à jour'), verdict: 'Le cabinet est fermé, mais le dossier reste accessible et à jour depuis n’importe quel appareil autorisé et connecté.' };
   if (moment === 'coupure') return { medecin: off('En attente'), secretaire: off('En attente'), centre: on('Dossiers intacts'), telephone: on('Continue en 4G'), verdict: 'Internet est coupé : les PC du cabinet attendent son retour. Le téléphone continue avec son propre réseau.' };
-  return { medecin: on('Dossier complet'), secretaire: on('Agenda et caisse'), centre: on('Sauvegardes incluses'), telephone: on('Dossier à jour'), verdict: 'Rien à installer : chaque poste ouvre le dossier dans le navigateur. Une connexion stable est nécessaire.' };
+  return { medecin: on('Dossier complet'), secretaire: on('Agenda, caisse'), centre: on('Sauvegardes incluses'), telephone: on('Dossier à jour'), verdict: 'Rien à installer : chaque poste ouvre le dossier dans le navigateur. Une connexion stable est nécessaire.' };
 }
 
 export type Demande = { nom: string; ville: string; tel: string; metier: string; mode: Mode; postes: number; mobile: boolean };
