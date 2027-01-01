@@ -31,8 +31,7 @@ export default function App() {
   const [d, setD] = useState(lire), [demo, setDemo] = useState<string | null>(null);
   const set = (c: Partial<Demande>) => setD(a => ({ ...a, ...c }));
   useEffect(() => { try { sessionStorage.setItem(CLE, JSON.stringify(d)); } catch { /* stockage refusé : le formulaire marche quand même */ } }, [d]);
-  const essayer = (metier = d.metier) => { const m = METIERS.find(x => x.id === metier && x.pret)?.id ?? 'generaliste'; if (m === metier) set({ metier: m }); setDemo(m); };
-  const prets = METIERS.filter(m => m.pret), suite = METIERS.filter(m => !m.pret);
+  const essayer = (metier = d.metier) => { if (metier === 'autre') return setDemo('generaliste'); set({ metier }); setDemo(metier); };
   return <>
     <header className="entete"><a className="marque" href="#haut"><img src="./icone.svg" alt="" width="30" height="30" />Cabinet 3D</a><nav aria-label="Principale"><a href="#risques">Le besoin</a><a href="#solutions">Solutions</a><a href="#specialites">Spécialités</a><a href="#questions">Questions</a></nav><a className="bouton clair petit" href="#reserver">Réserver</a></header>
     <main>
@@ -52,10 +51,10 @@ export default function App() {
       <Solutions d={d} set={set} />
       <section className="specialites" id="specialites">
         <div className="large">
-          <h2>Un système fait pour votre spécialité</h2>
+          <h2>15 spécialités, un modèle 3D à toucher</h2>
           <p className="chapo">Choisissez la vôtre : le système s’ouvre tout de suite, avec votre nom, votre couleur, vos actes et vos prix.</p>
-          <div className="metiers">{prets.map(m => <button key={m.id} onClick={() => essayer(m.id)}><img src={`./modeles/${m.id}.webp`} alt="" loading="lazy" /><b>{m.nom}</b><span>{m.zones}</span><span>{m.ecrans}</span><em>Essayer</em></button>)}</div>
-          <p className="avenir"><b>Ensuite :</b> {suite.map(m => m.nom.toLowerCase().replace('orl', 'ORL')).join(', ')}. Le contenu de chaque spécialité sera relu par un médecin avant la vente.</p>
+          <div className="metiers">{METIERS.map(m => <button key={m.id} onClick={() => essayer(m.id)}><img src={`./modeles/${m.id}.webp`} alt="" loading="lazy" /><b>{m.nom}</b><span>{m.zones}</span><span>{m.ecrans}</span><em>Essayer</em></button>)}</div>
+          <p className="avenir">Le contenu de chaque spécialité sera relu par un médecin avant la vente. Votre spécialité n’est pas là ? Choisissez « Autre spécialité » dans la demande.</p>
         </div>
       </section>
       <section className="appel">

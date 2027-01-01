@@ -1,22 +1,27 @@
 // Règles de l'offre : sans affichage, donc testables.
 export type Mode = 'desktop' | 'web';
 export type Moment = 'jour' | 'coupure' | 'soir';
-export type Metier = { id: string; nom: string; modele: string; zones: string; ecrans: string; pret: boolean };
+export type Metier = { id: string; nom: string; zones: string; ecrans: string };
 
-// pret : essayable tout de suite dans le générateur
+// Les identifiants sont ceux du générateur
 export const METIERS: Metier[] = [
-  { id: 'dentiste', nom: 'Dentiste', modele: 'Bouche', zones: '32 dents, racines, gencives', ecrans: 'Schéma dentaire, plan de soins par dent, devis', pret: true },
-  { id: 'ophtalmo', nom: 'Ophtalmologue', modele: 'Œil', zones: 'Cornée, cristallin, rétine, macula, nerf', ecrans: 'Vue, tension de l’œil, lunettes', pret: true },
-  { id: 'dermato', nom: 'Dermatologue', modele: 'Peau', zones: 'Visage, bras, mains, dos, jambes', ecrans: 'Lésions datées et suivies au même endroit', pret: true },
-  { id: 'cardio', nom: 'Cardiologue', modele: 'Cœur', zones: 'Cavités, valves, coronaires, aorte', ecrans: 'Tension, ECG, facteurs de risque', pret: true },
-  { id: 'generaliste', nom: 'Médecin généraliste', modele: 'Corps et organes', zones: 'Tête, poumons, cœur, ventre, membres', ecrans: 'Tension, poids, maladies chroniques', pret: true },
-  { id: 'gyneco', nom: 'Gynécologue', modele: '', zones: '', ecrans: '', pret: false },
-  { id: 'pediatre', nom: 'Pédiatre', modele: '', zones: '', ecrans: '', pret: false },
-  { id: 'orl', nom: 'ORL', modele: '', zones: '', ecrans: '', pret: false },
-  { id: 'urologue', nom: 'Urologue', modele: '', zones: '', ecrans: '', pret: false },
-  { id: 'orthopediste', nom: 'Orthopédiste', modele: '', zones: '', ecrans: '', pret: false },
+  { id: 'dentiste', nom: 'Dentiste', zones: '32 dents, racines, gencives', ecrans: 'Schéma dentaire, plan de soins par dent, devis' },
+  { id: 'ophtalmo', nom: 'Ophtalmologue', zones: 'Cornée, cristallin, rétine, macula, nerf', ecrans: 'Vue, tension de l’œil, lunettes' },
+  { id: 'dermato', nom: 'Dermatologue', zones: 'Visage, bras, mains, dos, jambes', ecrans: 'Lésions datées et suivies au même endroit' },
+  { id: 'cardio', nom: 'Cardiologue', zones: 'Cavités, valves, coronaires, aorte', ecrans: 'Tension, ECG, facteurs de risque' },
+  { id: 'generaliste', nom: 'Médecin généraliste', zones: 'Tête, poumons, cœur, ventre, membres', ecrans: 'Tension, poids, maladies chroniques' },
+  { id: 'gyneco', nom: 'Gynécologue', zones: 'Utérus, col, trompes, ovaires, seins', ecrans: 'Suivi de grossesse, échographies, frottis' },
+  { id: 'pediatre', nom: 'Pédiatre', zones: 'Corps d’enfant et ses organes', ecrans: 'Poids, taille, tour de tête, parent responsable' },
+  { id: 'orl', nom: 'ORL', zones: 'Oreilles, nez, sinus, gorge, larynx', ecrans: 'Audition par oreille, endoscopies' },
+  { id: 'urologue', nom: 'Urologue', zones: 'Reins, uretères, vessie, prostate', ecrans: 'Calculs, PSA, créatinine' },
+  { id: 'orthopediste', nom: 'Orthopédiste', zones: 'Os et articulations, à droite et à gauche', ecrans: 'Fractures, plâtres, mobilité' },
+  { id: 'pneumo', nom: 'Pneumologue', zones: 'Trachée, bronches, lobes des poumons', ecrans: 'Oxygène, souffle, nodules suivis' },
+  { id: 'gastro', nom: 'Gastro-entérologue', zones: 'Œsophage, estomac, foie, côlon', ecrans: 'Endoscopies, polypes, bilan du foie' },
+  { id: 'neuro', nom: 'Neurologue', zones: 'Lobes du cerveau, moelle, nerfs', ecrans: 'Crises, mémoire, EEG et EMG' },
+  { id: 'rhumato', nom: 'Rhumatologue', zones: 'Squelette et articulations', ecrans: 'Douleur, gonflement, CRP' },
+  { id: 'endocrino', nom: 'Endocrinologue', zones: 'Thyroïde, pancréas, surrénales', ecrans: 'HbA1c, glycémie, TSH' },
 ];
-export const nomMetier = (id: string) => METIERS.find(m => m.id === id)?.nom ?? '';
+export const nomMetier = (id: string) => METIERS.find(m => m.id === id)?.nom ?? 'Autre spécialité, à préciser';
 
 /** Prix en DT, du cahier des charges. null : pas encore fixé, donc sur devis. */
 export type Prix = { installation: number; mois: number; an1: number };

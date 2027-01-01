@@ -1,5 +1,6 @@
 import { expect, test } from 'vitest';
-import { manque, message, plan, prix, type Demande } from '../src/offre';
+import fs from 'fs';
+import { manque, message, METIERS, plan, prix, type Demande } from '../src/offre';
 const d: Demande = { nom: 'Dr Test', ville: '', tel: '20 000 000', metier: 'dentiste', mode: 'desktop', postes: 2, mobile: true };
 test('prix du cahier des charges', () => {
   expect(prix('dentiste', 'desktop')).toEqual({ installation: 400, mois: 90, an1: 1480 });
@@ -23,4 +24,10 @@ test('message complet, sans ligne vide', () => {
   expect(m).toContain('400 DT puis 90 DT');
   expect(m).not.toContain('Ville');
   expect(message({ ...d, mode: 'web' })).toContain('sur devis');
+});
+test('chaque métier du site existe dans le générateur, avec sa vignette', () => {
+  const lire = (f: string) => fs.readFileSync(new URL('../../src/mvp/' + f, import.meta.url), 'utf8');
+  const generateur = [...lire('site.html').matchAll(/\['(\w+)','[^']+'\]/g)].map(m => m[1]), images = JSON.parse(lire('images.json'));
+  expect(METIERS).toHaveLength(15);
+  for (const m of METIERS) { expect(generateur).toContain(m.id); expect(images[m.id]).toMatch(/^data:image\/webp/); }
 });

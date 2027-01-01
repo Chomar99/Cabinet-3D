@@ -5,7 +5,11 @@ import path from 'path';
 import { fileURLToPath, pathToFileURL } from 'url';
 const ici = path.dirname(fileURLToPath(import.meta.url)), depot = path.join(ici, '..', '..'), pub = path.join(ici, '..', 'public');
 fs.mkdirSync(path.join(pub, 'modeles'), { recursive: true });
-fs.copyFileSync(path.join(depot, 'generateur.html'), path.join(pub, 'generateur.html'));
+// Le second moteur (10 métiers) devient un fichier à part : il n'est téléchargé que si on choisit un de ces métiers
+const page = fs.readFileSync(path.join(depot, 'generateur.html'), 'utf8'), balise = '<script type="text/plain" id="moteur2">', i = page.indexOf(balise), j = page.indexOf('</script>', i);
+if (i < 0) throw Error('second moteur introuvable : lancer npm run generateur');
+fs.writeFileSync(path.join(pub, 'moteur-autres.txt'), page.slice(i + balise.length, j));
+fs.writeFileSync(path.join(pub, 'generateur.html'), page.slice(0, i) + balise.replace('>', ' data-fichier="moteur-autres.txt">') + page.slice(j));
 const texte = fs.readFileSync(path.join(depot, 'src/mvp/modeles.gen.js'), 'utf8');
 const tout = JSON.parse(texte.slice(texte.indexOf('{'), texte.lastIndexOf('}') + 1));
 const garder = ['corps', 'cerveau', 'poumonD', 'poumonG', 'foie', 'estomac', 'reinD', 'reinG', 'intestin', 'vessie', 'c_vg', 'c_vd', 'c_od', 'c_og', 'c_ap', 'c_vc'];

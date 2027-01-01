@@ -19,7 +19,7 @@ export default function Reserver({ d, set }: { d: Demande; set(c: Partial<Demand
             {champ('nom', 'Votre nom ou celui du cabinet', { autoComplete: 'name' })}
             {champ('tel', 'Téléphone', { type: 'tel', autoComplete: 'tel' })}
             {champ('ville', 'Ville', { autoComplete: 'address-level2' })}
-            <label htmlFor="r-metier">Spécialité<select id="r-metier" value={d.metier} onChange={e => set({ metier: e.target.value })}>{METIERS.map(m => <option key={m.id} value={m.id}>{m.nom}{m.pret ? '' : ', à venir'}</option>)}</select></label>
+            <label htmlFor="r-metier">Spécialité<select id="r-metier" value={d.metier} onChange={e => set({ metier: e.target.value })}>{METIERS.map(m => <option key={m.id} value={m.id}>{m.nom}</option>)}<option value="autre">Autre spécialité</option></select></label>
             <label htmlFor="r-mode">Solution<select id="r-mode" value={d.mode} onChange={e => set({ mode: e.target.value as Mode })}><option value="desktop">PC connectés</option><option value="web">Web</option></select></label>
             <label htmlFor="r-postes">Postes<select id="r-postes" value={d.postes} onChange={e => set({ postes: +e.target.value })}>{[1, 2, 3, 4].map(n => <option key={n}>{n}</option>)}</select></label>
           </div>

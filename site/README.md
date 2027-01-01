@@ -7,6 +7,7 @@ npm install
 npm run dev      # développement
 npm test         # règles de prix, pannes, message de réservation
 npm run build    # site prêt dans dist/
+npm run generateur -- images   # après un changement dans ../src/mvp (10 derniers métiers)
 ```
 
 ## Avant la mise en ligne

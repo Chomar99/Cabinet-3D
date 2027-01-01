@@ -3,3 +3,4 @@ dist
 # Copiés depuis le dépôt par scripts/prepare.mjs
 public/generateur.html
 public/modeles
+public/moteur-autres.txt
