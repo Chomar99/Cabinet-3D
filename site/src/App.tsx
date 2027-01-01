@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
+import Commander from './Commander';
 import Demo from './Demo';
 import Hero from './Hero';
 import { METIERS, type Demande } from './offre';
-import Reserver from './Reserver';
 import Reunion from './Reunion';
 import Solutions from './Solutions';
 
@@ -18,22 +18,23 @@ const DROITS: [string, string, string][] = [['Rendez-vous et identité', 'Lit et
 const SURETE: [string, string][] = [['Dossiers chiffrés', 'La base, les images et les sauvegardes sont illisibles sans la clé du cabinet.'], ['Un compte par personne', 'Avec verrouillage de l’écran. Les droits sont vérifiés par le serveur, pas seulement cachés.'], ['Vendeur sans accès', 'L’aide se fait avec des données fictives, ou devant vous et avec votre accord.'], ['Données toujours à vous', 'Si l’abonnement s’arrête, vous gardez la lecture et l’export de vos dossiers.']];
 const FAQ: [string, string][] = [
   ['Le logiciel est-il déjà disponible ?', 'La démonstration est ouverte à tous, avec des patients fictifs. Le logiciel du cabinet arrive d’abord chez les cabinets pilotes. Aucun vrai patient n’y est enregistré avant la sécurité complète et les démarches sur les données de santé.'],
+  ['Quand est-ce que je paie ?', 'Après le devis, jamais avant. L’essai est gratuit. Une fois le devis accepté et payé, votre système est recréé avec vos réglages, puis installé au cabinet ou ouvert en ligne.'],
   ['Cabinet 3D donne-t-il un diagnostic ?', 'Non. Il montre ce qui est connu du patient, au bon moment. Il ne pose pas de diagnostic, ne vérifie pas les ordonnances et ne remplace pas la décision du médecin.'],
   ['Mon PC est ancien, la 3D va-t-elle marcher ?', 'Une liste classique reste toujours à côté de la 3D. Nous vérifions votre PC avant l’installation.'],
   ['Puis-je passer des PC connectés au web plus tard ?', 'Oui, c’est prévu : les deux solutions partagent le même dossier et les mêmes écrans. Le passage se fera avec vous, après une sauvegarde.'],
   ['Le mobile fonctionne-t-il sans internet ?', 'Avec les PC connectés, oui : le téléphone garde une copie chiffrée, mise à jour au cabinet. Avec la version web, il faut une connexion.'],
   ['Et si je perds mon téléphone ?', 'La copie est chiffrée et protégée par un code. Elle se verrouille seule si elle n’est plus mise à jour.'],
 ];
-const CLE = 'cabinet3d-demande', DEPART: Demande = { nom: '', ville: '', tel: '', metier: 'dentiste', mode: 'desktop', postes: 2, mobile: true };
+const CLE = 'cabinet3d-demande', DEPART: Demande = { nom: '', ville: '', tel: '', email: '', systeme: null, metier: 'dentiste', mode: 'desktop', postes: 2, mobile: true };
 const lire = (): Demande => { try { return { ...DEPART, ...JSON.parse(sessionStorage.getItem(CLE) ?? '{}') }; } catch { return DEPART; } };
 
 export default function App() {
   const [d, setD] = useState(lire), [demo, setDemo] = useState<string | null>(null);
   const set = (c: Partial<Demande>) => setD(a => ({ ...a, ...c }));
   useEffect(() => { try { sessionStorage.setItem(CLE, JSON.stringify(d)); } catch { /* stockage refusé : le formulaire marche quand même */ } }, [d]);
-  const essayer = (metier = d.metier) => { if (metier === 'autre') return setDemo('generaliste'); set({ metier }); setDemo(metier); };
+  const essayer = (metier = d.metier) => { if (metier === 'autre') return setDemo('generaliste'); if (!d.systeme) set({ metier }); setDemo(metier); };
   return <>
-    <header className="entete"><a className="marque" href="#haut"><img src="./icone.svg" alt="" width="30" height="30" />Cabinet 3D</a><nav aria-label="Principale"><a href="#risques">Le besoin</a><a href="#solutions">Solutions</a><a href="#specialites">Spécialités</a><a href="#questions">Questions</a></nav><a className="bouton clair petit" href="#reserver">Réserver</a></header>
+    <header className="entete"><a className="marque" href="#haut"><img src="./icone.svg" alt="" width="30" height="30" />Cabinet 3D</a><nav aria-label="Principale"><a href="#risques">Le besoin</a><a href="#solutions">Solutions</a><a href="#specialites">Spécialités</a><a href="#questions">Questions</a></nav><a className="bouton clair petit" href="#commander">Commander</a></header>
     <main>
       <Hero essayer={() => essayer()} />
       <Reunion />
@@ -72,9 +73,9 @@ export default function App() {
         </div>
       </section>
       <section className="questions" id="questions"><div className="large"><h2>Questions fréquentes</h2><div>{FAQ.map(q => <details key={q[0]}><summary>{q[0]}</summary><p>{q[1]}</p></details>)}</div></div></section>
-      <Reserver d={d} set={set} />
+      <Commander d={d} set={set} adapter={() => essayer(d.systeme?.metier)} />
     </main>
     <footer><div className="large"><p><b>Cabinet 3D</b><br />Logiciel pour cabinets médicaux, Sousse, Tunisie.</p><p>Aide à retrouver l’information. Ne remplace pas l’avis d’un médecin. Tous les patients montrés sont fictifs.</p></div></footer>
-    {demo && <Demo metier={demo} fermer={() => setDemo(null)} reserver={c => { set({ ...(c.nom && { nom: c.nom }), ...(c.metier && { metier: c.metier }) }); setDemo(null); setTimeout(() => document.getElementById('reserver')?.scrollIntoView(), 50); }} />}
+    {demo && <Demo metier={demo} fermer={() => setDemo(null)} systeme={d.systeme} commander={s => { if (s) set({ systeme: s, metier: s.metier, nom: d.nom || s.nom, ville: d.ville || s.ville, tel: d.tel || s.tel }); setDemo(null); setTimeout(() => document.getElementById('commander')?.scrollIntoView(), 50); }} />}
   </>;
 }

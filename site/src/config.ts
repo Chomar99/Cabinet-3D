@@ -2,6 +2,6 @@
 export const CONTACT = {
   /** Numéro WhatsApp au format international, chiffres seulement. Exemple : 21620000000 */
   whatsapp: '',
-  /** Adresse qui reçoit les réservations */
+  /** Adresse qui reçoit les commandes */
   email: '',
 };

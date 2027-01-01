@@ -45,7 +45,7 @@ export default function Solutions({ d, set }: { d: Demande; set(c: Partial<Deman
             <div className="ligne"><span id="l-postes">Nombre de postes</span><div className="compteur" role="group" aria-labelledby="l-postes"><button aria-label="Un poste de moins" disabled={d.postes === 1} onClick={() => set({ postes: d.postes - 1 })}>−</button><output>{d.postes}</output><button aria-label="Un poste de plus" disabled={d.postes === 4} onClick={() => set({ postes: d.postes + 1 })}>+</button></div></div>
             <label className="ligne" htmlFor="mobile"><span>Accès sur mobile pour le médecin</span><input id="mobile" className="inter" type="checkbox" role="switch" checked={d.mobile} onChange={e => set({ mobile: e.target.checked })} /></label>
             <div className="tarif">{tarif ? <><b>{tarif.installation} DT, puis {tarif.mois} DT par mois</b><span>Prix indicatif pour {nomMetier(d.metier).toLowerCase()}{d.postes > 2 || d.mobile ? ', hors postes en plus et mobile' : ''}.</span></> : <><b>Sur devis</b><span>{nomMetier(d.metier)}, {bureau ? 'PC connectés' : 'version web'} : prix fixé avec vous.</span></>}</div>
-            <a className="bouton plein" href="#reserver">Réserver cette solution</a>
+            <a className="bouton plein" href="#commander">Commander cette solution</a>
           </div>
           <div className="schema">
             <div className="moments" role="group" aria-label="Moment à tester">{MOMENTS.map(([k, n]) => <button key={k} aria-pressed={k === moment} onClick={() => setMoment(k)}>{n}</button>)}</div>

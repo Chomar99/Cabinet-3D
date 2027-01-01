@@ -47,17 +47,36 @@ export function plan(mode: Mode, moment: Moment): Plan {
   return { medecin: on('Dossier complet'), secretaire: on('Agenda, caisse'), centre: on('Sauvegardes incluses'), telephone: on('Dossier à jour'), verdict: 'Rien à installer : chaque poste ouvre le dossier dans le navigateur. Une connexion stable est nécessaire.' };
 }
 
-export type Demande = { nom: string; ville: string; tel: string; metier: string; mode: Mode; postes: number; mobile: boolean };
-export const nomMode = (m: Mode) => (m === 'desktop' ? 'PC connectés (desktop)' : 'Web (cloud)');
+/** Ce que le médecin a adapté dans le générateur. actes null : il a gardé les actes d'exemple. */
+export type Systeme = { metier: string; nom: string; ville: string; tel: string; couleur: string; ambiance: string; actes: [string, number][] | null };
+export type Demande = { systeme: Systeme | null; email: string; nom: string; ville: string; tel: string; metier: string; mode: Mode; postes: number; mobile: boolean };
+export const nomMode = (m: Mode) => (m === 'desktop' ? 'Version locale (PC du cabinet)' : 'Version cloud (compte en ligne)');
 
 /** Ce qui manque pour envoyer, ou null. */
-export function manque(d: Demande): { champ: 'nom' | 'tel'; texte: string } | null {
+export function manque(d: Demande): { champ: 'nom' | 'tel' | 'email'; texte: string } | null {
   if (!d.nom.trim()) return { champ: 'nom', texte: 'Écrivez votre nom ou celui du cabinet.' };
   if (d.tel.replace(/\D/g, '').length < 8) return { champ: 'tel', texte: 'Écrivez un numéro d’au moins 8 chiffres, pour que l’on vous rappelle.' };
+  if (d.email.trim() ? !/^\S+@\S+\.\S+$/.test(d.email.trim()) : d.mode === 'web') return { champ: 'email', texte: d.mode === 'web' ? 'Écrivez votre e-mail : il servira à ouvrir votre compte.' : 'Cet e-mail semble incomplet.' };
   return null;
 }
 
+/** Le système adapté, sur une ligne. Le générateur du vendeur le relit pour recréer exactement le même. */
+export function code(d: Demande): string | null {
+  if (!d.systeme) return null;
+  const s = { ...d.systeme, nom: d.systeme.nom || d.nom.trim() };
+  return 'C3D1.' + btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(s)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+
+/** Ce qui se passe après la commande, selon le choix local ou cloud. */
+export const etapes = (m: Mode): [string, string][] => [
+  ['Vous recevez un devis', 'Nous vous appelons pour confirmer le prix et la date. Rien à payer avant.'],
+  ['Vous payez', 'L’installation et le premier mois, une fois le devis accepté.'],
+  ...(m === 'desktop'
+    ? [['Nous recréons votre système', 'Avec votre nom, votre couleur, vos actes et vos prix.'], ['Nous l’installons chez vous', 'Sur les PC du cabinet, avec la formation. Les dossiers restent chez vous.']]
+    : [['Nous ouvrons votre compte', 'Vous recevez un lien par e-mail et vous choisissez votre mot de passe.'], ['Vous vous connectez', 'Votre système est déjà à vos couleurs. Vous ajoutez votre secrétaire.']]) as [string, string][],
+];
+
 export function message(d: Demande): string {
   const p = prix(d.metier, d.mode);
-  return ['Bonjour, je souhaite réserver Cabinet 3D.', `Cabinet : ${d.nom.trim()}`, d.ville.trim() && `Ville : ${d.ville.trim()}`, `Téléphone : ${d.tel.trim()}`, `Spécialité : ${nomMetier(d.metier)}`, `Solution : ${nomMode(d.mode)}`, `Postes : ${d.postes}`, `Accès mobile : ${d.mobile ? 'oui' : 'non'}`, p ? `Prix indicatif : ${p.installation} DT puis ${p.mois} DT par mois` : 'Prix : sur devis'].filter(Boolean).join('\n');
+  return ['Bonjour, je souhaite commander mon système Cabinet 3D.', `Cabinet : ${d.nom.trim()}`, d.ville.trim() && `Ville : ${d.ville.trim()}`, `Téléphone : ${d.tel.trim()}`, d.email.trim() && `E-mail : ${d.email.trim()}`, `Spécialité : ${nomMetier(d.metier)}`, `Solution : ${nomMode(d.mode)}`, `Postes : ${d.postes}`, `Accès mobile : ${d.mobile ? 'oui' : 'non'}`, p ? `Prix indicatif : ${p.installation} DT puis ${p.mois} DT par mois` : 'Prix : sur devis', code(d) && `Code du système : ${code(d)}`].filter(Boolean).join('\n');
 }
