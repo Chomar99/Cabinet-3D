@@ -13,7 +13,7 @@ npm run generateur -- images   # après un changement dans ../src/mvp (10 dernie
 ## Avant la mise en ligne
 
 1. Remplir `src/config.ts` : numéro WhatsApp ou e-mail qui reçoit les commandes.
-2. Valider les prix dans `src/offre.ts` (repris du cahier des charges, non validés ; web sur devis).
+2. Prix dans `src/offre.ts` : indicatifs, les mêmes pour les 15 spécialités. À confirmer avec les premiers médecins.
 3. Cloudflare Pages : dossier racine `site`, commande `npm run build`, sortie `dist`.
 
 ## Une commande, du clic à la livraison

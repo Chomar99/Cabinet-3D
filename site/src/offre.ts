@@ -23,13 +23,14 @@ export const METIERS: Metier[] = [
 ];
 export const nomMetier = (id: string) => METIERS.find(m => m.id === id)?.nom ?? 'Autre spécialité, à préciser';
 
-/** Prix en DT, du cahier des charges. null : pas encore fixé, donc sur devis. */
+/** Prix indicatifs en DT, les mêmes pour les 15 spécialités. null : spécialité hors liste, donc sur devis. */
 export type Prix = { installation: number; mois: number; an1: number };
 export function prix(metier: string, mode: Mode): Prix | null {
-  if (mode === 'web') return null;
-  const p = ({ dentiste: [400, 90], ophtalmo: [500, 120] } as Record<string, [number, number]>)[metier];
-  return p ? { installation: p[0], mois: p[1], an1: p[0] + 12 * p[1] } : null;
+  if (!METIERS.some(m => m.id === metier)) return null;
+  const installation = mode === 'desktop' ? 400 : 0, mois = 90;
+  return { installation, mois, an1: installation + 12 * mois };
 }
+export const nomPrix = (p: Prix) => (p.installation ? `${p.installation} DT, puis ${p.mois} DT par mois` : `${p.mois} DT par mois, sans frais d’installation`);
 
 export type Etat = { ok: boolean; texte: string };
 export type Plan = { medecin: Etat; secretaire: Etat; centre: Etat; telephone: Etat; verdict: string };
@@ -70,7 +71,7 @@ export function code(d: Demande): string | null {
 /** Ce qui se passe après la commande, selon le choix local ou cloud. */
 export const etapes = (m: Mode): [string, string][] => [
   ['Vous recevez un devis', 'Nous vous appelons pour confirmer le prix et la date. Rien à payer avant.'],
-  ['Vous payez', 'L’installation et le premier mois, une fois le devis accepté.'],
+  ['Vous payez', m === 'desktop' ? 'L’installation et le premier mois, une fois le devis accepté.' : 'Le premier mois, une fois le devis accepté.'],
   ...(m === 'desktop'
     ? [['Nous recréons votre système', 'Avec votre nom, votre couleur, vos actes et vos prix.'], ['Nous l’installons chez vous', 'Sur les PC du cabinet, avec la formation. Les dossiers restent chez vous.']]
     : [['Nous ouvrons votre compte', 'Vous recevez un lien par e-mail et vous choisissez votre mot de passe.'], ['Vous vous connectez', 'Votre système est déjà à vos couleurs. Vous ajoutez votre secrétaire.']]) as [string, string][],
@@ -78,5 +79,5 @@ export const etapes = (m: Mode): [string, string][] => [
 
 export function message(d: Demande): string {
   const p = prix(d.metier, d.mode);
-  return ['Bonjour, je souhaite commander mon système Cabinet 3D.', `Cabinet : ${d.nom.trim()}`, d.ville.trim() && `Ville : ${d.ville.trim()}`, `Téléphone : ${d.tel.trim()}`, d.email.trim() && `E-mail : ${d.email.trim()}`, `Spécialité : ${nomMetier(d.metier)}`, `Solution : ${nomMode(d.mode)}`, `Postes : ${d.postes}`, `Accès mobile : ${d.mobile ? 'oui' : 'non'}`, p ? `Prix indicatif : ${p.installation} DT puis ${p.mois} DT par mois` : 'Prix : sur devis', code(d) && `Code du système : ${code(d)}`].filter(Boolean).join('\n');
+  return ['Bonjour, je souhaite commander mon système Cabinet 3D.', `Cabinet : ${d.nom.trim()}`, d.ville.trim() && `Ville : ${d.ville.trim()}`, `Téléphone : ${d.tel.trim()}`, d.email.trim() && `E-mail : ${d.email.trim()}`, `Spécialité : ${nomMetier(d.metier)}`, `Solution : ${nomMode(d.mode)}`, `Postes : ${d.postes}`, `Accès mobile : ${d.mobile ? 'oui' : 'non'}`, p ? `Prix indicatif : ${nomPrix(p)}` : 'Prix : sur devis', code(d) && `Code du système : ${code(d)}`].filter(Boolean).join('\n');
 }

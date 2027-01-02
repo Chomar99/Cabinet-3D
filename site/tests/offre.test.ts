@@ -2,11 +2,9 @@ import { expect, test } from 'vitest';
 import fs from 'fs';
 import { code, etapes, manque, message, METIERS, plan, prix, type Demande } from '../src/offre';
 const d: Demande = { systeme: null, email: '', nom: 'Dr Test', ville: '', tel: '20 000 000', metier: 'dentiste', mode: 'desktop', postes: 2, mobile: true };
-test('prix du cahier des charges', () => {
-  expect(prix('dentiste', 'desktop')).toEqual({ installation: 400, mois: 90, an1: 1480 });
-  expect(prix('ophtalmo', 'desktop')?.an1).toBe(1940);
-  expect(prix('cardio', 'desktop')).toBeNull();
-  expect(prix('dentiste', 'web')).toBeNull();
+test('même prix pour toutes les spécialités, local et cloud', () => {
+  for (const m of METIERS) { expect(prix(m.id, 'desktop')).toEqual({ installation: 400, mois: 90, an1: 1480 }); expect(prix(m.id, 'web')).toEqual({ installation: 0, mois: 90, an1: 1080 }); }
+  expect(prix('autre', 'desktop')).toBeNull();
 });
 test('une coupure internet arrête le web, pas les PC connectés', () => {
   expect(plan('desktop', 'coupure').secretaire.ok).toBe(true);
@@ -24,9 +22,10 @@ test('demande incomplète refusée', () => {
 test('message complet, sans ligne vide', () => {
   const m = message(d);
   expect(m).toContain('Spécialité : Dentiste');
-  expect(m).toContain('400 DT puis 90 DT');
+  expect(m).toContain('400 DT, puis 90 DT par mois');
   expect(m).not.toContain('Ville');
-  expect(message({ ...d, mode: 'web' })).toContain('sur devis');
+  expect(message({ ...d, mode: 'web' })).toContain('90 DT par mois, sans frais');
+  expect(message({ ...d, metier: 'autre' })).toContain('sur devis');
 });
 test('chaque métier du site existe dans le générateur, avec sa vignette', () => {
   const lire = (f: string) => fs.readFileSync(new URL('../../src/mvp/' + f, import.meta.url), 'utf8');

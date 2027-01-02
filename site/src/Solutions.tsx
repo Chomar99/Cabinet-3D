@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { nomMetier, plan, prix, type Demande, type Etat, type Mode, type Moment } from './offre';
+import { nomMetier, nomPrix, plan, prix, type Demande, type Etat, type Mode, type Moment } from './offre';
 
 const Pc = () => <svg viewBox="0 0 96 76" aria-hidden="true"><path d="M40 56h16l3 13H37z" fill="#9db3ae" /><rect x="26" y="68" width="44" height="5" rx="2.500" fill="#7d958f" /><rect x="4" y="3" width="88" height="55" rx="6" fill="#16302d" /><rect x="8" y="7" width="80" height="47" rx="3" className="verre" /><rect x="8" y="7" width="80" height="8" rx="3" className="bande" /><rect x="13" y="20" width="17" height="4" rx="2" className="trait" /><rect x="13" y="28" width="17" height="4" rx="2" className="trait" /><rect x="13" y="36" width="17" height="4" rx="2" className="trait" /><circle cx="48" cy="33" r="11" className="trait" /><rect x="65" y="20" width="18" height="6" rx="2" className="alerte" /><rect x="65" y="30" width="18" height="4" rx="2" className="trait" /><rect x="65" y="38" width="12" height="4" rx="2" className="trait" /></svg>;
 const Disque = () => <svg viewBox="0 0 96 76" aria-hidden="true"><rect x="22" y="12" width="52" height="24" rx="5" fill="#16302d" /><rect x="22" y="42" width="52" height="24" rx="5" fill="#2b4a46" /><circle cx="64" cy="24" r="3.500" className="led" /><circle cx="64" cy="54" r="3.500" fill="#7d958f" /><path d="M30 24h20M30 54h20" stroke="#7d958f" strokeWidth="3" strokeLinecap="round" /></svg>;
@@ -44,7 +44,7 @@ export default function Solutions({ d, set }: { d: Demande; set(c: Partial<Deman
             </div>
             <div className="ligne"><span id="l-postes">Nombre de postes</span><div className="compteur" role="group" aria-labelledby="l-postes"><button aria-label="Un poste de moins" disabled={d.postes === 1} onClick={() => set({ postes: d.postes - 1 })}>−</button><output>{d.postes}</output><button aria-label="Un poste de plus" disabled={d.postes === 4} onClick={() => set({ postes: d.postes + 1 })}>+</button></div></div>
             <label className="ligne" htmlFor="mobile"><span>Accès sur mobile pour le médecin</span><input id="mobile" className="inter" type="checkbox" role="switch" checked={d.mobile} onChange={e => set({ mobile: e.target.checked })} /></label>
-            <div className="tarif">{tarif ? <><b>{tarif.installation} DT, puis {tarif.mois} DT par mois</b><span>Prix indicatif pour {nomMetier(d.metier).toLowerCase()}{d.postes > 2 || d.mobile ? ', hors postes en plus et mobile' : ''}.</span></> : <><b>Sur devis</b><span>{nomMetier(d.metier)}, {bureau ? 'PC connectés' : 'version web'} : prix fixé avec vous.</span></>}</div>
+            <div className="tarif">{tarif ? <><b>{nomPrix(tarif)}</b><span>Prix indicatif, le même pour les 15 spécialités{d.postes > 2 || d.mobile ? ', hors postes en plus et mobile' : ''}.</span></> : <><b>Sur devis</b><span>{nomMetier(d.metier)} : prix fixé avec vous.</span></>}</div>
             <a className="bouton plein" href="#commander">Commander cette solution</a>
           </div>
           <div className="schema">

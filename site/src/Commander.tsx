@@ -40,7 +40,7 @@ export default function Commander({ d, set, adapter }: { d: Demande; set(c: Part
           <p className="petit-texte">Ce site n’enregistre rien sur un serveur : votre commande part seulement si vous l’envoyez. N’y écrivez aucune information sur un patient.</p>
         </form>
         <aside className="recap" aria-label="Récapitulatif">
-          <div className="recap-prix">{tarif ? <><b>{tarif.installation} DT</b><span>installation et formation, une fois</span><b>{tarif.mois} DT</b><span>par mois, aide et mises à jour comprises</span><p>Soit {tarif.an1.toLocaleString('fr-FR')} DT la première année. Prix indicatif, confirmé par devis.</p></> : <><b>Sur devis</b><p>{d.mode === 'web' ? 'Le prix de la version web sera fixé avec les premiers cabinets.' : 'Le prix de cette spécialité sera fixé avec les premiers cabinets. Il est de 400 DT puis 90 DT par mois pour un dentiste.'}</p></>}</div>
+          <div className="recap-prix">{tarif ? <>{tarif.installation > 0 && <><b>{tarif.installation} DT</b><span>installation et formation, une fois</span></>}<b>{tarif.mois} DT</b><span>par mois, aide et mises à jour comprises{tarif.installation ? '' : ', sans frais d’installation'}</span><p>Soit {tarif.an1.toLocaleString('fr-FR')} DT la première année. Prix indicatif{d.postes > 2 || d.mobile ? ', hors postes en plus et mobile' : ''}, confirmé par devis.</p></> : <><b>Sur devis</b><p>Votre spécialité n’est pas encore dans la liste. Nous fixons le prix avec vous.</p></>}</div>
           <h3>Après votre commande</h3>
           <ol className="suite">{etapes(d.mode).map(e => <li key={e[0]}><b>{e[0]}</b><span>{e[1]}</span></li>)}</ol>
           <details><summary>Voir le message envoyé</summary><pre>{texte}</pre></details>
